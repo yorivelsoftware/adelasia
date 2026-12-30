@@ -125,7 +125,7 @@ pub struct Workspace {
     include_photo: bool,
     report_heading: String,
     report_tone: u32,
-    report_language: usize,
+    report_language: Option<usize>,
     today: String,
     pub searches: SavedSearches,
     filter: SmartFilter,
@@ -178,7 +178,7 @@ impl Default for Workspace {
             include_photo: true,
             report_heading: String::new(),
             report_tone: COLORS[0].0,
-            report_language: 0,
+            report_language: None,
             today: month_day(),
             searches: SavedSearches::default(),
             filter: SmartFilter {
@@ -250,6 +250,12 @@ impl Workspace {
         self.rebuild_hits();
     }
 
+    pub fn language_changed(&mut self) {
+        self.rebuild_report();
+        self.rebuild_statistics();
+        self.rebuild_points();
+    }
+
     fn rebuild_chart(&mut self) {
         self.chart = Chart::make(
             &self.data,
@@ -268,8 +274,15 @@ impl Workspace {
         } else {
             &self.other
         };
-        self.report_rows =
-            explore::report_rows(&self.data, self.report, &self.root, other, &self.today);
+        self.report_rows = explore::report_rows(
+            &self.data,
+            self.report,
+            &self.root,
+            other,
+            &self.today,
+            self.report_language
+                .unwrap_or_else(report_language::interface_language),
+        );
     }
 
     fn rebuild_hits(&mut self) {
@@ -554,7 +567,7 @@ impl Workspace {
             }
         }
         if !self.message.is_empty() {
-            ui.text(&self.message).muted();
+            ui.text(tr(&self.message)).muted();
         }
         if self.chart.nodes.is_empty() {
             ui.text(tr(
@@ -651,7 +664,7 @@ impl Workspace {
                     let description = format!(
                         "{} · {} · {}",
                         crate::person_edit::display_date(&event.data.date),
-                        explore::event_name(&event.data.event_type),
+                        tr(explore::event_name(&event.data.event_type)),
                         self.data.name(&event.data.owner_id)
                     );
                     if ui.button(description).w_fill().ghost().clicked() {
@@ -714,7 +727,7 @@ impl Workspace {
             }
         });
         if self.report == Report::Family {
-            let mut families = vec![(String::new(), "Nuclei della persona")];
+            let mut families = vec![(String::new(), tr("Nuclei della persona"))];
             families.extend(
                 self.data
                     .rows(Kind::Family)
@@ -730,22 +743,24 @@ impl Workspace {
             ui.text_input(&mut self.report_heading)
                 .placeholder(tr("Titolo personalizzato"))
                 .w_fill();
-            ui.select(&mut self.report_language, report_language::LANGUAGES)
-                .w(125);
+            let mut language = self
+                .report_language
+                .unwrap_or_else(report_language::interface_language);
+            if ui
+                .select(&mut language, report_language::LANGUAGES)
+                .w(125)
+                .changed()
+            {
+                self.report_language = Some(language);
+                self.rebuild_report();
+            }
             ui.select(&mut self.report_tone, &crate::locale::options(COLORS))
                 .w(110);
         });
-        let locale = self.report_language;
-        let rows: Vec<_> = self
-            .report_rows
-            .iter()
-            .map(|(key, value)| {
-                (
-                    report_language::generated_heading(key, locale),
-                    value.clone(),
-                )
-            })
-            .collect();
+        let locale = self
+            .report_language
+            .unwrap_or_else(report_language::interface_language);
+        let rows = &self.report_rows;
         ui.row().w_fill().gap(8).children(|ui| {
             ui.checkbox(&mut self.coat, tr("Stemma"));
             ui.checkbox(&mut self.include_photo, tr("Foto"));
@@ -753,13 +768,13 @@ impl Workspace {
             ui.spacer();
             let trigger = ui.button(tr("Esporta e stampa")).icon(IconName::Download).small().response();
             let chosen = ui.dropdown_menu(&trigger).children(|ui| {
-                ["HTML", "CSV", "PDF", "Stampa"].into_iter().find(|&label| ui.menu_item(label).clicked())
+                ["HTML", "CSV", "PDF", "Stampa"].into_iter().find(|&label| ui.menu_item(tr(label)).clicked())
             }).flatten();
             let Some(chosen) = chosen else { return; };
             let name = REPORTS.iter().find(|(kind, _, _)| *kind == self.report).map_or("Rapporto", |(_, it, _)| *it);
             let title = if self.report_heading.trim().is_empty() { report_language::label(name, locale) } else { self.report_heading.trim() };
             if chosen == "CSV" {
-                action = Some(Action::Save(Output { stem: "Rapporto", extension: "csv", bytes: paper::csv(&rows).into_bytes() }));
+                action = Some(Action::Save(Output { stem: "Rapporto", extension: "csv", bytes: paper::csv(rows).into_bytes() }));
                 return;
             }
             use base64::{engine::general_purpose::STANDARD, Engine};
@@ -777,7 +792,7 @@ impl Workspace {
                     decoration.push_str(&format!(r#"<img alt="" src="data:image/png;base64,{photo}">"#));
                 }
                 if let Some(chart) = chart { decoration.push_str(&chart.svg(&ChartStyle::default(), title, ChartKind::Hourglass)); }
-                ("html", paper::html(report_language::code(locale), title, "Adelasia", &rows, &decoration, self.report_tone).into_bytes())
+                ("html", paper::html(report_language::code(locale), title, "Adelasia", rows, &decoration, self.report_tone).into_bytes())
             } else {
                 let chart = chart.map(|chart| STANDARD.encode(chart.pdf(&ChartStyle::default(), title, 1, 1))).unwrap_or_default();
                 let bytes = macos_platform::report_pdf(&serde_json::json!({
@@ -796,15 +811,22 @@ impl Workspace {
             }
         });
         if !self.message.is_empty() {
-            ui.text(&self.message).muted();
+            ui.text(tr(&self.message)).muted();
         }
-        table(ui, &rows, false);
+        table(ui, rows, false);
         action
     }
 
     fn rebuild_statistics(&mut self) {
         if let Some(report) = self.stats {
-            self.stats_rows = explore::report_rows(&self.data, report, "", "", "");
+            self.stats_rows = explore::report_rows(
+                &self.data,
+                report,
+                "",
+                "",
+                "",
+                report_language::interface_language(),
+            );
         } else {
             self.distribution.update(&self.data)
         }
@@ -906,7 +928,8 @@ impl Workspace {
                     }
                     for (i, group) in self.searches.groups.iter().enumerate() {
                         if ui.key(("group", i), |ui| {
-                            ui.menu_item(format!("Gruppo · {}", group.name)).clicked()
+                            ui.menu_item(format!("{} · {}", tr("Gruppo"), group.name))
+                                .clicked()
                         }) {
                             return Some((true, i));
                         }
@@ -926,7 +949,8 @@ impl Workspace {
         });
         if let Some(group) = self.group.and_then(|index| self.searches.groups.get(index)) {
             ui.row().gap(7).children(|ui| {
-                ui.text(format!("Gruppo · {}", group.name)).font_semibold();
+                ui.text(format!("{} · {}", tr("Gruppo"), group.name))
+                    .font_semibold();
                 if ui.button(tr("Torna al filtro")).small().clicked() {
                     changed = true;
                 }
@@ -1003,7 +1027,8 @@ impl Workspace {
                 }
             });
         }
-        ui.text(format!("{} risultati", self.hits.len())).muted();
+        ui.text(format!("{} · {}", tr("Risultati"), self.hits.len()))
+            .muted();
         let mut open = None;
         ui.list(self.hits.len())
             .row_height(32)
@@ -1120,7 +1145,7 @@ impl Workspace {
                     &self.map_selection
                 };
                 if let Some(point) = points.iter().find(|point| point.id == *selected) {
-                    ui.text(&point.summary).text_sm().muted();
+                    ui.text(tr(&point.summary)).text_sm().muted();
                     if !travel
                         && writable
                         && ui.button(tr("Modifica luogo")).small().w_fill().clicked()
@@ -1199,7 +1224,7 @@ impl Workspace {
             }
         }
         if !self.message.is_empty() {
-            ui.text(&self.message).muted();
+            ui.text(tr(&self.message)).muted();
         }
         None
     }

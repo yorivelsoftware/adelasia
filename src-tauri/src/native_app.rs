@@ -521,7 +521,7 @@ impl Desktop {
     fn writable(&mut self) -> Result<&mut Store> {
         self.store
             .as_mut()
-            .ok_or_else(|| "Apri prima un albero".into())
+            .ok_or_else(|| "Apri prima un albero.".into())
     }
 
     fn handle_file(&mut self, action: FileAction, path: &Path) -> Result<()> {
@@ -597,17 +597,24 @@ impl Desktop {
                 let (document, skipped) = crate::familysearch_file::convert(&bytes)?;
                 let report = self.writable()?.import_bytes(&document)?;
                 self.notice = format!(
-                    "GEDCOM X · {} persone, {} famiglie, {skipped} relazioni non convertite.",
-                    report.people, report.families
+                    "GEDCOM X · {} {} · {} {} · {} {skipped}",
+                    tr("Persone"),
+                    report.people,
+                    tr("Famiglie"),
+                    report.families,
+                    tr("Relazioni non convertite")
                 );
                 self.refresh()
             }
             FileAction::Import => {
                 let report = self.writable()?.import_path(path)?;
                 self.notice = format!(
-                    "{} persone, {} famiglie, {} avvisi",
+                    "{} {} · {} {} · {} {}",
+                    tr("Persone"),
                     report.people,
+                    tr("Famiglie"),
                     report.families,
+                    tr("Avvisi"),
                     report.warnings.len()
                 );
                 if !report.warnings.is_empty() {
@@ -662,9 +669,9 @@ impl Desktop {
                     .extension()
                     .is_some_and(|ext| ext.eq_ignore_ascii_case(output.extension))
                 {
-                    return Err(
-                        format!("Il file deve avere estensione .{}.", output.extension).into(),
-                    );
+                    return Err(tr("Il file deve avere estensione .{}.")
+                        .replace("{}", &output.extension)
+                        .into());
                 }
                 crate::store::write_atomic(path, &output.bytes)?;
                 self.visual_output = None;
@@ -725,7 +732,7 @@ impl Desktop {
                 } else {
                     tr("Apri immagine")
                 })
-                .filter("Immagini", &["png", "jpg", "jpeg", "gif", "webp"]),
+                .filter(tr("Immagini"), &["png", "jpg", "jpeg", "gif", "webp"]),
             FileAction::OpenModel(false) => FileDialog::open_file()
                 .title(tr("Apri modello Core ML"))
                 .filter("Core ML", &["mlmodel", "mlpackage", "mlmodelc"]),
@@ -1576,7 +1583,7 @@ impl Desktop {
                                 "Figlio/a"
                             };
                             if ui.key(&person.id, |ui| {
-                                ui.button(format!("{role} · {}", title(&person)))
+                                ui.button(format!("{} · {}", tr(role), title(&person)))
                                     .small()
                                     .w_fill()
                                     .clicked()
@@ -1611,7 +1618,7 @@ impl Desktop {
                             .children(|ui| {
                                 ui.row().gap(6).children(|ui| {
                                     ui.icon(icon).size(16).text_color(theme.accent);
-                                    ui.text(section).font_semibold();
+                                    ui.text(tr(section)).font_semibold();
                                 });
                                 for linked in rows {
                                     let label = if contains_events && !linked.data.date.is_empty() {
@@ -1669,7 +1676,7 @@ impl Desktop {
         let result = self
             .store
             .as_ref()
-            .ok_or_else(|| "Apri prima un albero".into())
+            .ok_or_else(|| "Apri prima un albero.".into())
             .and_then(|store| Draft::edit(entity, store));
         match result {
             Ok(draft) => self.open_editor(ui, Editor::Record(Box::new(draft))),
@@ -1728,7 +1735,7 @@ impl Desktop {
                 let result = self
                     .store
                     .as_ref()
-                    .ok_or_else(|| "Apri prima un albero".into())
+                    .ok_or_else(|| "Apri prima un albero.".into())
                     .and_then(|store| RelativeDraft::new(store, &person, relative));
                 match result {
                     Ok(draft) => self.open_editor(ui, Editor::Relative(Box::new(draft))),
@@ -1772,7 +1779,7 @@ impl Desktop {
                         }
                     });
                     if !self.error.is_empty() {
-                        ui.text(&self.error).w_fill();
+                        ui.text(tr(&self.error)).w_fill();
                     }
                     let ready = match editor {
                         Editor::Record(_) => true,
@@ -1924,7 +1931,7 @@ impl App for Desktop {
         ui.column().fill().gap(1).children(|ui| {
             self.toolbar(ui);
             if !self.error.is_empty() {
-                ui.text(&self.error).w_fill().mx(10);
+                ui.text(tr(&self.error)).w_fill().mx(10);
             }
             if let Some(warning) = self
                 .summary

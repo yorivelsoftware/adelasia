@@ -76,21 +76,7 @@ impl Data {
     }
 }
 
-pub fn event_name(tag: &str) -> &str {
-    match tag {
-        "BIRT" => "Nascita",
-        "DEAT" => "Morte",
-        "MARR" => "Matrimonio",
-        "BURI" => "Sepoltura",
-        "RESI" => "Residenza",
-        "IMMI" => "Immigrazione",
-        "EMIG" => "Emigrazione",
-        "DIV" => "Divorzio",
-        "BAPM" | "CHR" => "Battesimo",
-        "OCCU" => "Professione",
-        _ => tag,
-    }
-}
+pub use crate::index::event_name;
 
 pub fn year(value: &str) -> Option<i32> {
     let parsed = date::parse(value)?;
@@ -375,14 +361,16 @@ pub fn report_rows(
     root: &str,
     other: &str,
     today: &str,
+    language: usize,
 ) -> Vec<(String, String)> {
+    let label = |key: &str| crate::report_language::label(key, language).to_owned();
     let mut rows = Vec::new();
     let event_row = |event: &Entity| {
         (
             format!(
                 "{} · {}",
                 display_date(&event.data.date),
-                event_name(&event.data.event_type)
+                label(event_name(&event.data.event_type))
             ),
             [data.name(&event.data.owner_id), data.place(event)]
                 .into_iter()
@@ -412,17 +400,17 @@ pub fn report_rows(
                         .collect::<Vec<_>>()
                         .join(", "),
                 ));
-                rows.push(("Genitori".into(), list_people(data.parents.get(root))));
-                rows.push(("Partner".into(), list_people(data.partners.get(root))));
-                rows.push(("Figli".into(), list_people(data.children.get(root))));
+                rows.push((label("Genitori"), list_people(data.parents.get(root))));
+                rows.push((label("Partner"), list_people(data.partners.get(root))));
+                rows.push((label("Figli"), list_people(data.children.get(root))));
                 let life = elapsed(data.event(root, "BIRT"), data.event(root, "DEAT"));
                 if report == Report::Analysis {
                     rows.push((
-                        "Età al decesso (anni)".into(),
+                        label("Età al decesso (anni)"),
                         life.map_or("—".into(), |years| format!("{years:.1}")),
                     ));
                     rows.push((
-                        "Ascendenti documentati".into(),
+                        label("Ascendenti documentati"),
                         data.walk(root, true, usize::MAX)
                             .len()
                             .saturating_sub(1)
@@ -433,7 +421,7 @@ pub fn report_rows(
                     let date = display_date(&event.data.date);
                     if report == Report::Narrative {
                         let sentence = [
-                            event_name(&event.data.event_type),
+                            &label(event_name(&event.data.event_type)),
                             &person.title,
                             &date,
                             data.place(event),
@@ -442,7 +430,7 @@ pub fn report_rows(
                         .filter(|part| !part.is_empty())
                         .collect::<Vec<_>>()
                         .join(" · ");
-                        rows.push((event_name(&event.data.event_type).into(), sentence));
+                        rows.push((label(event_name(&event.data.event_type)), sentence));
                     } else {
                         rows.push(event_row(event));
                     }
@@ -474,11 +462,11 @@ pub fn report_rows(
                             format!(
                                 "{} · {}",
                                 data.name(&member.person_id),
-                                if member.role == Role::Partner {
+                                label(if member.role == Role::Partner {
                                     "Partner"
                                 } else {
                                     "Figlio/a"
-                                }
+                                })
                             )
                         })
                         .collect::<Vec<_>>()
@@ -494,13 +482,16 @@ pub fn report_rows(
         Report::Kinship => rows.extend(
             data.kinship(root, other)
                 .into_iter()
-                .map(|(id, relation)| (relation.into(), data.name(&id).into())),
+                .map(|(id, relation)| (label(relation), data.name(&id).into())),
         ),
-        Report::Descendants => rows.extend(
-            data.walk(root, false, usize::MAX)
-                .into_iter()
-                .map(|(id, depth)| (format!("Generazione {depth}"), data.name(&id).into())),
-        ),
+        Report::Descendants => rows.extend(data.walk(root, false, usize::MAX).into_iter().map(
+            |(id, depth)| {
+                (
+                    format!("{} {depth}", label("Generazione")),
+                    data.name(&id).into(),
+                )
+            },
+        )),
         Report::Places | Report::Map => rows.extend(
             data.rows(Kind::Place)
                 .filter(|place| {
@@ -572,7 +563,7 @@ pub fn report_rows(
                 row.title.clone(),
                 format!(
                     "{} · {}",
-                    if row.data.done { "Conclusa" } else { "Aperta" },
+                    label(if row.data.done { "Conclusa" } else { "Aperta" }),
                     row.data.text
                 ),
             )
@@ -585,7 +576,7 @@ pub fn report_rows(
                 .map(|row| {
                     (
                         if row.title.is_empty() {
-                            event_name(&row.data.event_type).to_owned()
+                            label(event_name(&row.data.event_type))
                         } else {
                             row.title.clone()
                         },
@@ -600,7 +591,7 @@ pub fn report_rows(
                     if !(0. ..=120.).contains(&age) {
                         rows.push((
                             person.title.clone(),
-                            format!("Età al decesso da verificare ({age:.1})"),
+                            format!("{} ({age:.1})", label("Età al decesso da verificare")),
                         ));
                     }
                 }
@@ -610,7 +601,8 @@ pub fn report_rows(
                             rows.push((
                                 person.title.clone(),
                                 format!(
-                                    "Età del genitore {} alla nascita ({age:.1})",
+                                    "{} · {} ({age:.1})",
+                                    label("Età del genitore alla nascita"),
                                     data.name(parent)
                                 ),
                             ));
@@ -620,7 +612,7 @@ pub fn report_rows(
             }
         }
         Report::Status => {
-            for (kind, label) in [
+            for (kind, key) in [
                 (Kind::Person, "Persone"),
                 (Kind::Family, "Famiglie"),
                 (Kind::Event, "Eventi"),
@@ -628,10 +620,10 @@ pub fn report_rows(
                 (Kind::Citation, "Citazioni"),
                 (Kind::Media, "Allegati"),
             ] {
-                rows.push((label.into(), data.rows(kind).count().to_string()));
+                rows.push((label(key), data.rows(kind).count().to_string()));
             }
             rows.push((
-                "Persone senza data di nascita".into(),
+                label("Persone senza data di nascita"),
                 data.rows(Kind::Person)
                     .filter(|person| {
                         data.event(&person.id, "BIRT")
@@ -641,7 +633,7 @@ pub fn report_rows(
                     .to_string(),
             ));
             rows.push((
-                "Attività aperte".into(),
+                label("Attività aperte"),
                 data.rows(Kind::Task)
                     .filter(|row| !row.data.done)
                     .count()
@@ -655,7 +647,7 @@ pub fn report_rows(
                     data.event(&person.id, "DEAT"),
                 )
             });
-            rows.push(("Età media al decesso".into(), average(ages)));
+            rows.push((label("Età media al decesso"), average(ages)));
             let mut marriage_ages = Vec::new();
             let mut first_child = Vec::new();
             let mut months = BTreeMap::<String, usize>::new();
@@ -690,16 +682,17 @@ pub fn report_rows(
                     }
                 }
             }
-            rows.push(("Età media al matrimonio".into(), average(marriage_ages)));
+            rows.push((label("Età media al matrimonio"), average(marriage_ages)));
             rows.push((
-                "Anni medi dal matrimonio al primo figlio".into(),
+                label("Anni medi dal matrimonio al primo figlio"),
                 average(first_child),
             ));
-            rows.extend(
-                months
-                    .into_iter()
-                    .map(|(month, count)| (format!("Matrimoni · mese {month}"), count.to_string())),
-            );
+            rows.extend(months.into_iter().map(|(month, count)| {
+                (
+                    format!("{} · {} {month}", label("Matrimoni"), label("Mese")),
+                    count.to_string(),
+                )
+            }));
         }
         Report::GivenNames | Report::Surnames => {
             let mut counts = BTreeMap::<String, usize>::new();
@@ -869,9 +862,14 @@ pub fn map_points(
         .map(|(mut point, count)| {
             if measure == "age" {
                 point.weight /= f64::from(count);
-                point.summary = format!("Età media {:.1} anni · {count} eventi", point.weight);
+                point.summary = format!(
+                    "{} {:.1} · {} {count}",
+                    crate::locale::tr("Età media all’evento"),
+                    point.weight,
+                    crate::locale::tr("Eventi")
+                );
             } else {
-                point.summary = format!("{count} eventi");
+                point.summary = format!("{} {count}", crate::locale::tr("Eventi"));
             }
             point
         })

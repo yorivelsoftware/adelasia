@@ -14,11 +14,21 @@ pub const LANGUAGES: &[(usize, &str)] = &[
     (12, "Čeština"),
     (13, "Magyar"),
     (14, "Română"),
+    (15, "Русский"),
 ];
+
+pub fn interface_language() -> usize {
+    let name = crate::locale::LANGS[crate::locale::current()].1;
+    LANGUAGES
+        .iter()
+        .find(|(_, label)| *label == name)
+        .map_or(0, |&(index, _)| index)
+}
 
 pub fn code(index: usize) -> &'static str {
     [
         "it", "en", "fr", "de", "es", "pt", "nl", "pl", "sv", "da", "nb", "fi", "cs", "hu", "ro",
+        "ru",
     ]
     .get(index)
     .copied()
@@ -26,6 +36,11 @@ pub fn code(index: usize) -> &'static str {
 }
 
 pub fn label(value: &str, language: usize) -> &str {
+    if let Some((_, name)) = LANGUAGES.get(language) {
+        if let Some((index, _)) = crate::locale::LANGS.iter().find(|(_, label)| label == name) {
+            return crate::locale::translate(value, *index);
+        }
+    }
     if language == 0 {
         return value;
     }
@@ -38,14 +53,4 @@ pub fn label(value: &str, language: usize) -> &str {
                 .flatten()
         })
         .unwrap_or(value)
-}
-
-pub fn generated_heading(value: &str, language: usize) -> String {
-    if let Some((base, rest)) = value.split_once(" · ") {
-        return format!("{} · {}", label(base, language), label(rest, language));
-    }
-    if let Some(level) = value.strip_prefix("Generazione ") {
-        return format!("{} {level}", label("Generazione", language));
-    }
-    label(value, language).into()
 }

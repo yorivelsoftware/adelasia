@@ -195,7 +195,17 @@ function EditArticle({
             <button
               className="btn btn-compact"
               onClick={() =>
-                setBody([body, page.draft].filter(Boolean).join("\n\n"))
+                setBody((current) => {
+                  const existing = new Set(
+                    current.split(/\r?\n/).map((line) => line.trim()),
+                  );
+                  const additions = page.draft
+                    .split(/\r?\n/)
+                    .filter(
+                      (line) => line.trim() && !existing.has(line.trim()),
+                    );
+                  return [current, ...additions].filter(Boolean).join("\n\n");
+                })
               }
             >
               {t("draft")}
@@ -495,7 +505,7 @@ export function Reader({
                   {page.lead}
                 </p>
                 <Narrative
-                  body={page.person.data.wikiBody ?? ""}
+                  body={page.body ?? page.person.data.wikiBody ?? ""}
                   links={links}
                   visit={visit}
                 />

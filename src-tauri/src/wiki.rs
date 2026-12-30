@@ -1,13 +1,22 @@
-use crate::articles::{italian_date, join, lead, profession, vital, wikitext};
+use crate::articles::{article_body, article_date, join, lead, profession, vital, wikitext};
 use crate::locale::tr;
 use crate::{
-    explore::{self, Data},
+    explore::Data,
     native_explore::{Action, Output},
     store::Store,
 };
 use base64::{engine::general_purpose::STANDARD, Engine};
 use cpui::{Bitmap, FontKind, Ui};
 use genealogy_core::model::{Entity, Kind};
+
+fn parent_intro(given: &str, sex: &str) -> String {
+    let key = match sex {
+        "F" => "{} è figlia di",
+        "M" => "{} è figlio di",
+        _ => "Per {} risultano come genitori",
+    };
+    tr(key).replace("{}", given) + " "
+}
 
 fn narrative(ui: &mut Ui<'_>, data: &Data, p: &Entity) -> Option<String> {
     let parents = data.parents.get(&p.id);
@@ -28,33 +37,30 @@ fn narrative(ui: &mut Ui<'_>, data: &Data, p: &Entity) -> Option<String> {
         .unwrap_or(&p.title);
     ui.rich_text(|t| {
         if let Some(parents) = parents {
-            t.text(match p.data.sex.as_str() {
-                "F" => format!("{given} è figlia di "),
-                "M" => format!("{given} è figlio di "),
-                _ => format!("Per {given} risultano come genitori "),
-            });
+            t.text(parent_intro(given, &p.data.sex));
             for (i, id) in parents.iter().enumerate() {
                 if i > 0 {
-                    t.text(if i + 1 == parents.len() { " e " } else { ", " });
+                    if i + 1 == parents.len() {
+                        t.text(format!(" {} ", tr("e")));
+                    } else {
+                        t.text(", ");
+                    }
                 }
                 t.link(data.name(id), id.clone());
             }
             t.text(". ");
         }
         for e in residents {
-            let when = italian_date(&e.data.date);
+            let when = article_date(&e.data.date);
             let when = if when.is_empty() {
                 String::new()
-            } else if when.starts_with("dal ") || when.starts_with("tra ") {
-                format!(" {when}")
-            } else if when.parse::<u32>().is_ok() {
-                format!(" nel {when}")
             } else {
                 format!(" ({when})")
             };
+            let city = data.place(e).split(',').next().unwrap_or_default();
             t.text(format!(
-                "La residenza è documentata a {}{when}. ",
-                data.place(e).split(',').next().unwrap_or_default()
+                "{}{when}. ",
+                tr("La residenza è documentata a {}").replace("{}", city)
             ));
         }
     })
@@ -225,15 +231,14 @@ impl Wiki {
                         .line_height(26.)
                         .w_fill()
                         .selectable();
-                        heading(ui, tr("Biografia"));
-                        follow = narrative(ui, data, p);
-                        for line in p
-                            .data
-                            .wiki_body
-                            .lines()
-                            .map(str::trim)
-                            .filter(|l| !l.is_empty())
-                        {
+                        let body = article_body(data, p, &p.data.wiki_body);
+                        if !body.starts_with("==") {
+                            heading(ui, tr("Biografia"));
+                        }
+                        if body.is_empty() {
+                            follow = narrative(ui, data, p);
+                        }
+                        for line in body.lines().filter(|l| !l.is_empty()) {
                             if line.starts_with("==") && line.ends_with("==") {
                                 heading(ui, line.trim_matches('=').trim());
                             } else if let Some(id) = paragraph(ui, data, line) {
@@ -244,14 +249,14 @@ impl Wiki {
                             .owned(&p.id)
                             .filter(|event| {
                                 event.kind == Kind::Event
-                                    && !matches!(event.data.event_type.as_str(), "BIRT" | "DEAT")
+                                    && !crate::articles::in_lead(data, p, event)
                                     && (event.data.event_type != "RESI"
                                         || data.place(event).is_empty())
                             })
                             .collect::<Vec<_>>();
                         facts.sort_by_key(|e| genealogy_core::date::ordering_key(&e.data.date));
                         if facts.is_empty()
-                            && p.data.wiki_body.trim().is_empty()
+                            && body.is_empty()
                             && !data.parents.contains_key(&p.id)
                             && data.event(&p.id, "RESI").is_none()
                         {
@@ -264,14 +269,16 @@ impl Wiki {
                             .w_fill();
                         }
                         if !facts.is_empty() {
-                            if !p.data.wiki_body.is_empty() {
+                            if !body.is_empty() {
                                 heading(ui, tr("Cronologia"));
                             }
                             for e in facts {
-                                let tag = explore::event_name(&e.data.event_type);
-                                let detail = if e.title == tag { "" } else { &e.title };
                                 ui.text(join(
-                                    &[&italian_date(&e.data.date), tag, detail, data.place(e)],
+                                    &[
+                                        &article_date(&e.data.date),
+                                        &crate::articles::event_label(e),
+                                        data.place(e),
+                                    ],
                                     " · ",
                                 ))
                                 .text_size(15.)
@@ -360,7 +367,7 @@ impl Wiki {
             *root = id;
         }
         if let Some(draft) = &mut self.draft {
-            self.assistant.poll(draft);
+            self.assistant.poll(data, draft);
             let sheet = ui.sheet("wiki-editor").title(tr("Modifica voce")).size(545);
             sheet.children(|ui| {
                 if self.assistant.open {self.assistant.show(ui,data,draft); return;}
@@ -376,7 +383,7 @@ impl Wiki {
                 let busy=self.assistant.busy();
                 ui.row().gap(8).w_fill().children(|ui|{
                     if ui.button(tr("Editor visuale")).primary().disabled(busy).clicked(){self.assistant.edit(ui,draft);}
-                    if ui.button(tr("Assistente")).disabled(busy).clicked(){self.assistant.open=true;}
+                    if ui.button(tr("Assistente")).disabled(busy).clicked(){self.assistant.prepare(data,draft);self.assistant.open=true;}
                     ui.spacer();
                     ui.checkbox(&mut self.raw,tr("Wikitesto"));
                 });
@@ -386,8 +393,9 @@ impl Wiki {
                     ui.textarea(&mut draft.data.wiki_body).w_fill().h_fill();
                 }else{
                     ui.scroll().fill().gap(8).children(|ui|{
-                        heading(ui,tr("Biografia"));
-                        for line in draft.data.wiki_body.lines().map(str::trim){
+                        let body = article_body(data,draft,&draft.data.wiki_body);
+                        if !body.starts_with("=="){heading(ui,tr("Biografia"));}
+                        for line in body.lines().filter(|l| !l.is_empty()){
                             if line.starts_with("==")&&line.ends_with("=="){heading(ui,line.trim_matches('=').trim());}
                             else{paragraph(ui,data,line);}
                         }
@@ -409,6 +417,37 @@ mod tests {
     use super::*;
     use crate::store::Result;
     use genealogy_core::{gedcom::Version, model::Name};
+    #[test]
+    fn article_switches_languages_without_rewriting_personal_text() {
+        let dates = [
+            "18 aprile 2003",
+            "18 April 2003",
+            "18 avril 2003",
+            "18 kwietnia 2003",
+            "18 апреля 2003",
+            "18. April 2003",
+            "18 de abril de 2003",
+            "18 de abril de 2003",
+        ];
+        for (language, date) in dates.iter().enumerate() {
+            crate::locale::set(language);
+            assert_eq!(article_date("18 APR 2003"), *date);
+            if language != 0 {
+                for sex in ["F", "M", ""] {
+                    assert!(!parent_intro("Martina", sex).contains("figli"));
+                }
+            }
+        }
+        crate::locale::set(1);
+        assert_eq!(
+            format!("{}Umberto {} Lucia.", parent_intro("Martina", "F"), tr("e")),
+            "Martina is the daughter of Umberto and Lucia."
+        );
+        assert_eq!(article_date("BET 1900 AND 1902"), "between 1900 and 1902");
+        assert_eq!(article_date("ABT APR 2003"), "about April 2003");
+        crate::locale::set(0);
+    }
+
     #[test]
     fn article_tracks_person_and_roundtrips_with_gedcom() -> Result<()> {
         let dir = tempfile::tempdir()?;
@@ -433,7 +472,12 @@ mod tests {
             lead(&data, &p),
             " (14 marzo 1879 – 1955) è stata un’artista italiana."
         );
+        crate::locale::set(1);
+        assert!(lead(&data, &p).contains("14 March 1879"));
+        assert!(crate::articles::local(&data, &p).is_empty());
+        assert!(wikitext(&data, &p).contains("Testo personale."));
         assert!(wikitext(&data, &p).contains("|GiornoMeseNascita = 14 marzo"));
+        crate::locale::set(0);
         let path = dir.path().join("out.ged");
         db.export(&path, Version::V7, "Adelasia")?;
         let mut db = Store::create(&dir.path().join("b.oftree"))?;

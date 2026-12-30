@@ -447,7 +447,7 @@ impl Chart {
                 frame.text(font, (x - width / 2., y + dy * zoom), &label, ink, area);
                 if style.show_dates && !node.detail.is_empty() && node.sector.is_none() {
                     let font = Font::ui((style.font - 2.) * zoom);
-                    let text = fitted(frame, font, &node.detail, 145. * zoom);
+                    let text = fitted(frame, font, crate::locale::tr(&node.detail), 145. * zoom);
                     let width = frame.measure(font, &text);
                     frame.text(
                         font,
@@ -549,7 +549,7 @@ impl Chart {
                     "<text x=\"{x}\" y=\"{}\" text-anchor=\"middle\" font-size=\"{}\">{}</text>",
                     y + dy + 16.,
                     style.font - 2.,
-                    crate::paper::escape(&node.detail)
+                    crate::paper::escape(crate::locale::tr(&node.detail))
                 );
             }
         }
@@ -727,13 +727,14 @@ impl Chart {
                     crate::paper::text(&mut stream, nx - shift, ny + 1., size, label);
                     if style.show_dates && !node.detail.is_empty() && node.sector.is_none() {
                         let size = (size - 2.).max(4.);
-                        let shift = node.detail.chars().count() as f32 * size * 0.22;
+                        let shift =
+                            crate::locale::tr(&node.detail).chars().count() as f32 * size * 0.22;
                         crate::paper::text(
                             &mut stream,
                             nx - shift,
                             ny - 11. * scale,
                             size,
-                            &node.detail,
+                            crate::locale::tr(&node.detail),
                         );
                     }
                 }

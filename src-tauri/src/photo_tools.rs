@@ -203,14 +203,14 @@ impl Photos {
             ui.row().fill().gap(12).children(|ui| {
                 for (name, image) in [("Originale", before), ("Anteprima", after)] {
                     ui.column().fill().gap(6).children(|ui| {
-                        ui.text(name).muted();
+                        ui.text(tr(name)).muted();
                         ui.image(image).size(cpui::Sizing::FILL, cpui::Sizing::FILL);
                     });
                 }
             });
         }
         if !self.notice.is_empty() {
-            ui.text(&self.notice).w_fill();
+            ui.text(tr(&self.notice)).w_fill();
         }
         (open, save, model)
     }

@@ -249,7 +249,17 @@ impl Distribution {
         );
     }
     pub fn csv(&self) -> String {
-        let mut out = String::from("Dal,Al,Maschi,Femmine,Altri o non indicato,Totale\r\n");
+        let mut out = [
+            "Dal (anno)",
+            "Al (anno)",
+            LABELS[0],
+            LABELS[1],
+            LABELS[2],
+            "Totale",
+        ]
+        .map(tr)
+        .join(",")
+            + "\r\n";
         for (year, [m, f, x]) in &self.buckets {
             let _ = write!(
                 out,

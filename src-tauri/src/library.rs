@@ -137,6 +137,7 @@ impl Desktop {
                         .changed()
                     {
                         locale::set(self.library.language);
+                        self.visual.language_changed();
                         let result = self.library.save();
                         self.result(result);
                     }
@@ -255,7 +256,7 @@ impl Desktop {
                 ))
                 .w_fill();
                 ui.text_input(&mut self.library.path_input)
-                    .placeholder("/…/Nome.oftree  ·  /…/Nome.ged")
+                    .placeholder("/…/Adelasia.oftree  ·  /…/Adelasia.ged")
                     .w_fill();
                 ui.row().w_fill().gap(8).children(|ui| {
                     ui.spacer();

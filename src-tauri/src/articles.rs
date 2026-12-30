@@ -24,25 +24,62 @@ const MONTHS: [&str; 12] = [
     "dicembre",
 ];
 
-pub fn italian_date(raw: &str) -> String {
-    raw.split_whitespace()
-        .map(|word| match word {
-            "ABT" | "CAL" | "EST" => "circa",
-            "BET" => "tra",
-            "AND" => "e",
-            "BEF" => "prima del",
-            "AFT" => "dopo il",
-            "FROM" => "dal",
-            "TO" => "al",
+fn format_date(raw: &str, language: usize) -> String {
+    let translate = |key: &'static str| crate::locale::translate(key, language);
+    let words = raw.split_whitespace().collect::<Vec<_>>();
+    words
+        .iter()
+        .copied()
+        .enumerate()
+        .map(|(i, word)| match word {
+            "ABT" | "CAL" | "EST" => translate("circa").to_owned(),
+            "BET" => translate("tra").to_owned(),
+            "AND" => translate("e").to_owned(),
+            "BEF" => translate("prima del").to_owned(),
+            "AFT" => translate("dopo il").to_owned(),
+            "FROM" => translate("dal").to_owned(),
+            "TO" => translate("al").to_owned(),
             other => [
                 "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
             ]
             .iter()
             .position(|m| *m == other)
-            .map_or(other, |i| MONTHS[i]),
+            .map_or_else(
+                || other.to_owned(),
+                |month| {
+                    let name = translate(MONTHS[month]);
+                    let day = i > 0 && words[i - 1].parse::<u8>().is_ok();
+                    let year = words.get(i + 1).is_some_and(|v| v.parse::<i32>().is_ok());
+                    match language {
+                        5 if day => format!(". {name}"),
+                        6 | 7 => format!(
+                            "{}{name}{}",
+                            if day { "de " } else { "" },
+                            if year { " de" } else { "" }
+                        ),
+                        _ => name.to_owned(),
+                    }
+                },
+            ),
         })
         .collect::<Vec<_>>()
         .join(" ")
+        .replace(" . ", ". ")
+}
+
+pub fn article_date(raw: &str) -> String {
+    format_date(raw, crate::locale::current())
+}
+
+pub fn event_label(event: &Entity) -> String {
+    let code = event.data.event_type.as_str();
+    let label = crate::index::event_name(code);
+    let detail = event.title.trim();
+    if detail == code || detail == label || detail == tr(label) {
+        tr(label).to_owned()
+    } else {
+        join(&[tr(label), detail], " · ")
+    }
 }
 
 pub fn join(parts: &[&str], sep: &str) -> String {
@@ -59,7 +96,7 @@ pub fn vital(data: &Data, event: Option<&Entity>) -> String {
         return String::new();
     };
     let city = data.place(event).split(',').next().unwrap_or_default();
-    join(&[city, &italian_date(&event.data.date)], ", ")
+    join(&[city, &article_date(&event.data.date)], ", ")
 }
 pub fn profession<'a>(data: &'a Data, p: &'a Entity) -> &'a str {
     if !p.data.wiki_activity.trim().is_empty() {
@@ -83,6 +120,30 @@ pub fn lead(data: &Data, p: &Entity) -> String {
     };
     let job = profession(data, p);
     let nationality = p.data.wiki_nationality.trim();
+    let language = crate::locale::current();
+    if language != 0 {
+        // Free-form fields are authored by the user. Avoid inflecting or translating them.
+        let role = if language == 1 {
+            join(&[nationality, job], " ")
+        } else {
+            join(&[job, nationality], ", ")
+        };
+        if role.is_empty() {
+            return format!("{dates}.");
+        }
+        if language == 1 && (death.is_some() || p.data.living) {
+            let verb = if death.is_some() { "was" } else { "is" };
+            let article = if job.is_empty() {
+                ""
+            } else if role.to_lowercase().starts_with(['a', 'e', 'i', 'o', 'u']) {
+                "an "
+            } else {
+                "a "
+            };
+            return format!("{dates} {verb} {article}{role}.");
+        }
+        return format!("{dates}, {role}.");
+    }
     let role = join(&[job, nationality], " ");
     if role.is_empty() {
         return format!("{dates}.");
@@ -147,7 +208,7 @@ pub fn wikitext(data: &Data, p: &Entity) -> String {
             .unwrap_or_default();
         field(&format!("Luogo{kind}"), city);
         let date = event
-            .map(|e| italian_date(&e.data.date))
+            .map(|e| format_date(&e.data.date, 0))
             .unwrap_or_default();
         let (day, year) = match date.rsplit_once(' ') {
             Some((day, year))
@@ -167,6 +228,116 @@ pub fn wikitext(data: &Data, p: &Entity) -> String {
     out
 }
 
+// Display-only projection for existing records. Never rewrite the stored wikitext
+// on read. Match whole boilerplate lines only, including the recorded place/date.
+pub fn article_body(data: &Data, p: &Entity, text: &str) -> String {
+    if text.trim().is_empty() {
+        return String::new();
+    }
+    let mut redundant = vec![format!("{}{}", p.title, lead(data, p))];
+    for (tag, forms) in [
+        ("BIRT", &["è nato", "è nata", "nacque"][..]),
+        (
+            "DEAT",
+            &["è deceduto", "è deceduta", "è morto", "è morta", "morì"][..],
+        ),
+    ] {
+        let Some(event) = data.event(&p.id, tag) else {
+            continue;
+        };
+        let city = data.place(event).split(',').next().unwrap_or("").trim();
+        let date = format_date(&event.data.date, 0);
+        if city.is_empty() || date.is_empty() {
+            continue;
+        }
+        let prep = if date.parse::<u32>().is_ok() {
+            "nel"
+        } else {
+            "il"
+        };
+        let english = format_date(&event.data.date, 1);
+        let action = if tag == "BIRT" { "was born" } else { "died" };
+        let on = if english.parse::<u32>().is_ok() {
+            "in"
+        } else {
+            "on"
+        };
+        redundant.push(format!("{} {action} in {city} {on} {english}.", p.title));
+        for verb in forms {
+            let sentence = format!("{verb} a {city} {prep} {date}.");
+            redundant.push(format!("{} {sentence}", p.title));
+            if tag == "DEAT" {
+                redundant.push(sentence.replacen('è', "È", 1));
+            }
+        }
+        let what = if tag == "BIRT" {
+            "La nascita"
+        } else {
+            "La morte"
+        };
+        redundant.push(format!(
+            "{what} di {} è documentata a {city} {prep} {date}.",
+            p.title
+        ));
+    }
+    let mut lines = Vec::new();
+    for line in text.lines() {
+        let line = line.trim();
+        if line.starts_with("==") && line.ends_with("==") {
+            let heading = line.trim_matches('=').trim().to_lowercase();
+            if matches!(
+                heading.as_str(),
+                "biografia"
+                    | "biography"
+                    | "narrative"
+                    | "biographie"
+                    | "биография"
+                    | "biografie"
+                    | "biografía"
+            ) {
+                continue;
+            }
+        }
+        if !redundant.iter().any(|s| s == line) {
+            lines.push(line);
+        }
+    }
+    lines.join("\n").trim().to_owned()
+}
+
+#[cfg(native_mac)]
+pub fn assistant_body(data: &Data, p: &Entity, raw: &str) -> String {
+    let mut output = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    for line in raw.lines().map(str::trim) {
+        if line.is_empty() || line.starts_with("```") {
+            continue;
+        }
+        let title = line.trim_start_matches('#').trim();
+        let line = if line.starts_with("# ") || line.starts_with("## ") || line.starts_with("### ")
+        {
+            if title == p.title {
+                continue;
+            }
+            format!("== {title} ==")
+        } else {
+            line.to_owned()
+        };
+        if seen.insert(line.clone()) {
+            output.push(line);
+        }
+    }
+    article_body(data, p, &output.join("\n\n"))
+}
+
+// Only the primary event for each vital tag is already covered by the lead.
+pub fn in_lead(data: &Data, p: &Entity, e: &Entity) -> bool {
+    matches!(e.data.event_type.as_str(), "BIRT" | "DEAT")
+        && data
+            .event(&p.id, &e.data.event_type)
+            .is_some_and(|primary| primary.id == e.id)
+}
+
 pub fn local(data: &Data, p: &Entity) -> String {
     let mut lines = Vec::new();
     let mut events = data
@@ -176,8 +347,7 @@ pub fn local(data: &Data, p: &Entity) -> String {
     events.sort_by_key(|e| genealogy_core::date::ordering_key(&e.data.date));
     for e in events {
         let what = match e.data.event_type.as_str() {
-            "BIRT" => "La nascita",
-            "DEAT" => "La morte",
+            // Birth and death already appear in the generated lead.
             "RESI" => "La residenza",
             "EMIG" => "L’emigrazione",
             "IMMI" => "L’immigrazione",
@@ -188,12 +358,21 @@ pub fn local(data: &Data, p: &Entity) -> String {
         if e.data.date.is_empty() && city.is_empty() {
             continue;
         }
+        if crate::locale::current() != 0 {
+            let label = tr(crate::index::event_name(&e.data.event_type));
+            lines.push(format!(
+                "{} — {}.",
+                p.title,
+                join(&[label, city, &article_date(&e.data.date)], ", ")
+            ));
+            continue;
+        }
         let mut line = format!("{what} di {} è documentata", p.title);
         if !city.is_empty() {
             line.push_str(&format!(" a {city}"))
         }
         if !e.data.date.is_empty() {
-            let date = italian_date(&e.data.date);
+            let date = article_date(&e.data.date);
             if date.parse::<i32>().is_ok() {
                 line.push_str(&format!(" nel {date}"))
             } else if date
@@ -215,7 +394,10 @@ pub fn local(data: &Data, p: &Entity) -> String {
             .map(|id| format!("[[{}]]", data.name(id)))
             .collect::<Vec<_>>()
             .join(", ");
-        lines.push(format!("Tra i figli di {} si annoverano {names}.", p.title));
+        lines.push(format!(
+            "{} {names}.",
+            tr("Tra i figli di {} si annoverano").replace("{}", &p.title)
+        ));
     }
     lines.join("\n\n")
 }
@@ -358,7 +540,10 @@ pub fn html(title: &str, ids: &[String], data: &Data, store: Option<&Store>) -> 
             escape(&p.title),
             escape(&lead(data, p))
         );
-        for line in p.data.wiki_body.lines() {
+        for line in article_body(data, p, &p.data.wiki_body)
+            .lines()
+            .filter(|l| !l.is_empty())
+        {
             let heading = line.starts_with("==") && line.ends_with("==");
             let tag = if heading { "h2" } else { "p" };
             let text = if heading {
@@ -383,12 +568,15 @@ pub fn html(title: &str, ids: &[String], data: &Data, store: Option<&Store>) -> 
                 html.push_str("</p>");
             }
         }
-        for e in data.owned(id).filter(|e| e.kind == Kind::Event) {
+        for e in data
+            .owned(id)
+            .filter(|e| e.kind == Kind::Event && !in_lead(data, p, e))
+        {
             let _ = write!(
                 html,
                 "<p>{} · {} · {}</p>",
-                escape(&e.title),
-                escape(&e.data.date),
+                escape(&event_label(e)),
+                escape(&article_date(&e.data.date)),
                 escape(data.place(e))
             );
         }
@@ -419,10 +607,11 @@ pub fn page(data: &Data, store: &Store, id: &str) -> Result<Value> {
         "portrait":store.person_portrait(id)?,
         "lead":lead(data,p),
         "draft":local(data,p),
+        "body":article_body(data,p,&p.data.wiki_body),
         "parents":data.parents.get(id).cloned().unwrap_or_default(),
         "partners":data.partners.get(id).cloned().unwrap_or_default(),
         "children":data.children.get(id).cloned().unwrap_or_default(),
-        "events":events.into_iter().map(|e| join(&[&italian_date(&e.data.date),&e.title,data.place(e)]," · ")).collect::<Vec<_>>(),
+        "events":events.into_iter().filter(|e| !in_lead(data,p,e)).map(|e| join(&[&article_date(&e.data.date),&event_label(e),data.place(e)]," · ")).collect::<Vec<_>>(),
         "documents":documents(data,p).into_iter().map(|d|json!({"id":d.id,"label":document_name(data,d)})).collect::<Vec<_>>()
     }))
 }
@@ -436,4 +625,34 @@ pub fn write(store: &Store, path: &Path, extension: &str, text: &str) -> Result<
         return Err(format!("Choose a .{extension} file outside the active database.").into());
     }
     write_atomic(path, text.as_bytes())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn legacy_biography_does_not_repeat_the_lead_or_erase_authored_details() {
+        let mut p = Entity::new("p", Kind::Person, "Paolo Verdi");
+        let event = |tag: &str, place: &str, date: &str| {
+            let mut e = Entity::new(tag, Kind::Event, "");
+            e.data.owner_id = p.id.clone();
+            e.data.event_type = tag.into();
+            e.data.place_text = place.into();
+            e.data.date = date.into();
+            e
+        };
+        let birth = event("BIRT", "Bari, Italia", "1 MAY 1900");
+        let death = event("DEAT", "Roma", "2 JUN 1980");
+        let old="== Biografia ==\nPaolo Verdi è nato a Bari il 1 maggio 1900.\n\nÈ deceduto a Roma il 2 giugno 1980.";
+        p.data.wiki_body = old.into();
+        let data = Data::new(vec![p.clone(), birth, death]);
+        assert_eq!(article_body(&data, &p, old), "");
+        let extra="== Studi ==\nPaolo Verdi è nato a Bari il 1 maggio 1900, secondo [[Ada]].\nÈ deceduto a Roma il 2 giugno 1981.";
+        assert_eq!(article_body(&data, &p, &format!("{old}\n{extra}")), extra);
+        let book = html("Test", std::slice::from_ref(&p.id), &data, None);
+        assert_eq!(book.matches("1 maggio 1900").count(), 1);
+        assert!(!book.contains("<h2>Biografia</h2>"));
+        assert_eq!(data.get("p").unwrap().data.wiki_body, old);
+        assert!(wikitext(&data, &p).contains(old));
+    }
 }

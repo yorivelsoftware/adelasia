@@ -110,7 +110,7 @@ impl Suggestions {
             self.add(result.rows);
         }
         if !self.feedback.is_empty() {
-            ui.text(&self.feedback).text_sm().muted().w_fill();
+            ui.text(tr(&self.feedback)).text_sm().muted().w_fill();
         }
         let mut pick = None;
         for (index, place) in self.choices.iter().take(5).enumerate() {
@@ -500,7 +500,7 @@ impl Draft {
             }
         });
         if !self.geo.feedback.is_empty() {
-            ui.text(&self.geo.feedback).text_sm().muted().w_fill();
+            ui.text(tr(&self.geo.feedback)).text_sm().muted().w_fill();
         }
         let mut selected = None;
         for (index, place) in self.geo.results.iter().enumerate() {
@@ -833,7 +833,7 @@ impl RelativeDraft {
                     .unwrap_or_default();
             }
             if let Some(person) = &self.chosen {
-                ui.text(format!("Da collegare · {}", title(person)))
+                ui.text(format!("{} · {}", tr("Da collegare"), title(person)))
                     .font_semibold();
             }
             for person in &self.results {
@@ -850,7 +850,7 @@ impl RelativeDraft {
             self.person.show(ui, store);
         }
         if !self.error.is_empty() {
-            ui.text(&self.error).w_fill();
+            ui.text(tr(&self.error)).w_fill();
         }
     }
 }
@@ -881,14 +881,20 @@ fn record_name(store: &Store, id: &str) -> String {
 }
 
 pub fn title(entity: &Entity) -> &str {
-    if !entity.title.trim().is_empty() {
-        return &entity.title;
-    }
     if entity.kind == Kind::Event {
-        return EVENTS
+        let label = EVENTS
             .iter()
             .find(|(code, _)| *code == entity.data.event_type)
             .map_or("Evento", |(_, label)| *label);
+        if entity.title.trim().is_empty()
+            || entity.title == label
+            || entity.title == entity.data.event_type
+        {
+            return tr(label);
+        }
+    }
+    if !entity.title.trim().is_empty() {
+        return &entity.title;
     }
     [
         &entity.data.file_name[..],
@@ -897,5 +903,5 @@ pub fn title(entity: &Entity) -> &str {
     ]
     .into_iter()
     .find(|value| !value.trim().is_empty())
-    .unwrap_or("Senza titolo")
+    .unwrap_or(tr("Senza titolo"))
 }

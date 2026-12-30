@@ -58,7 +58,13 @@ impl VitalDate {
         let date = if same_date {
             self.original.clone()
         } else {
-            input_date(&self.value).map_err(|error| format!("{label} · {error}"))?
+            input_date(&self.value).map_err(|error| {
+                format!(
+                    "{} · {}",
+                    crate::locale::tr(label),
+                    crate::locale::tr(&error.to_string())
+                )
+            })?
         };
         let existing = match self.event_id.as_deref() {
             Some(id) => Some(
@@ -336,7 +342,7 @@ pub fn family_options(
         options.push((
             FamilyTarget::Existing(family.id),
             if label.is_empty() {
-                "Famiglia senza nome".into()
+                crate::locale::tr("Famiglia senza nome").into()
             } else {
                 label
             },

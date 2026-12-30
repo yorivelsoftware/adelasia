@@ -14,9 +14,14 @@ thread_local! {static LANGUAGE:Cell<usize>=const {Cell::new(0)};}
 pub fn set(n: usize) {
     LANGUAGE.set(n.min(7));
 }
+pub fn current() -> usize {
+    LANGUAGE.get()
+}
 pub fn tr(label: &str) -> &str {
+    translate(label, current())
+}
+pub fn translate(label: &str, n: usize) -> &str {
     static MESSAGES: OnceLock<HashMap<&str, Vec<&str>>> = OnceLock::new();
-    let n = LANGUAGE.get();
     if n == 0 {
         return label;
     }
@@ -56,6 +61,12 @@ mod tests {
         }
         for &(i, _) in LANGS {
             set(i);
+            let report = crate::report_language::interface_language();
+            assert_eq!(crate::report_language::LANGUAGES[report].1, LANGS[i].1);
+            assert_eq!(
+                crate::report_language::label("Genitori", report),
+                tr("Genitori")
+            );
             assert!(!tr("I miei alberi").is_empty());
             for &(_, label, _) in crate::native_explore::VIEWS {
                 assert!(label == "Wiki" || keys.contains(label), "{label}");

@@ -403,8 +403,8 @@ impl TreeScene {
                 if scale >= 0.42 && band.len() >= 2 {
                     let font = Font::ui((9.5 * scale).max(5.)).bold();
                     let tag = match rank {
-                        0 => "Radice".to_owned(),
-                        n => format!("Gen. {:+}", -n),
+                        0 => tr("Radice").to_owned(),
+                        n => format!("{} {:+}", tr("Gen."), -n),
                     };
                     let caption = if years.is_empty() {
                         tag
@@ -628,7 +628,7 @@ impl TreeScene {
                     continue;
                 }
                 let title = if person.title.trim().is_empty() {
-                    "Senza nome"
+                    tr("Senza nome")
                 } else {
                     &person.title
                 };

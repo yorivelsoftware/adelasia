@@ -69,6 +69,7 @@ export interface Article {
   portrait: string | null;
   lead: string;
   draft: string;
+  body: string;
   parents: string[];
   partners: string[];
   children: string[];

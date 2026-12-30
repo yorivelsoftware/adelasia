@@ -102,3 +102,19 @@ fn insert_link(links: &mut HashMap<String, Vec<String>>, from: &str, to: &str) {
         group.push(to.to_owned());
     }
 }
+
+pub fn event_name(tag: &str) -> &str {
+    match tag {
+        "BIRT" => "Nascita",
+        "DEAT" => "Morte",
+        "MARR" => "Matrimonio",
+        "BURI" => "Sepoltura",
+        "RESI" => "Residenza",
+        "IMMI" => "Immigrazione",
+        "EMIG" => "Emigrazione",
+        "DIV" => "Divorzio",
+        "BAPM" | "CHR" => "Battesimo",
+        "OCCU" => "Professione",
+        _ => tag,
+    }
+}

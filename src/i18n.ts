@@ -28,7 +28,7 @@ const it = {
   previewArticle: "Anteprima",
   exportSuccess: "File esportato",
   wikiHint:
-    "L’incipit in italiano viene generato dai dati della persona. Scrivi qui il resto della voce.",
+    "L’incipit viene generato dai dati della persona. Scrivi qui il resto della voce.",
 
   person: "Persona",
   family: "Famiglia",
@@ -261,7 +261,7 @@ const en: typeof it = {
   previewArticle: "Preview",
   exportSuccess: "File exported",
   wikiHint:
-    "The opening sentence is generated in Italian from the person’s records. Write the rest of the article here.",
+    "The opening sentence is generated from the person’s records. Write the rest of the article here.",
 
   person: "Person",
   family: "Family",

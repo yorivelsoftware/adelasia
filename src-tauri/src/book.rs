@@ -10,7 +10,7 @@ use genealogy_core::model::Kind;
 #[derive(Default)]
 pub struct Book {
     crest: Option<Bitmap>,
-    initialized: bool,
+    default_title: String,
     title: String,
     ids: Vec<String>,
     index: bool,
@@ -30,9 +30,12 @@ impl Book {
         store: Option<&Store>,
     ) -> (bool, Option<Action>) {
         let mut action = None;
-        if !self.initialized {
-            self.initialized = true;
-            self.title = tr("Enciclopedia di famiglia").into();
+        let default_title = tr("Enciclopedia di famiglia");
+        if self.default_title != default_title {
+            if self.title == self.default_title {
+                self.title = default_title.into();
+            }
+            self.default_title = default_title.into();
         }
         if self.ids.is_empty() {
             let mut generate = false;

@@ -36,9 +36,9 @@ The visual editor opens an AppKit sheet. Select text to apply bold, italics, a h
 
 ### Writing assistant
 
-The assistant drafts text in Italian. The local option builds a draft from recorded events using rules and works offline. Google Gemini accepts an API key and a model name. A custom LLM can use a Chat Completions endpoint such as `http://127.0.0.1:11434/v1/chat/completions` if you run a compatible server on your Mac. Enter the full URL, model and any required key. Remote servers require HTTPS.
+The assistant uses the interface language. The reader hides redundant biography headings and exact matches for common birth and death sentences already covered by the introduction. Saved wikitext remains available for editing. The local option builds a draft from recorded events using rules and works offline. Google Gemini accepts an API key and a model name. A custom LLM can use a Chat Completions endpoint such as `http://127.0.0.1:11434/v1/chat/completions` if you run a compatible server on your Mac. Enter the full URL, model and any required key. Remote servers require HTTPS.
 
-**Send prompt** submits the prompt, selected model and service credentials to the chosen provider. The initial prompt contains biographical details, events and source references. Remove sensitive information before sending. Keys remain in memory for the tree session. Review proposed dates and claims before appending the draft to your article.
+**Send prompt** submits the prompt, selected model and service credentials to the chosen provider. The initial prompt includes the current article text, including unsaved edits, along with biographical details, events and source references. Remove sensitive information before sending. Keys remain in memory for the tree session. Review dates, claims and links in the proposed draft. For an existing article, choose **Replace text** to apply a model rewrite to the editor. **Save article** commits the edit to the tree. Choose **Cancel** to discard it. Local drafts append new lines only.
 
 ### Family book
 

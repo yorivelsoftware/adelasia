@@ -48,7 +48,7 @@ The Mac build is signed locally and has not been notarized. The Windows and Linu
 | Maps                | MapKit and an offline globe                                               | OpenStreetMap birthplaces on request                                          |
 | Interface languages | English, Italian, French, Polish, Russian, German, Spanish and Portuguese | English and Italian                                                           |
 
-Generated introductions and local drafts are in Italian. The [macOS guide](docs/MACOS.md) covers the native charts, research tools, reports and photo lab.
+Generated introductions and local drafts follow the interface language. Saved text stays in its original language. The [macOS guide](docs/MACOS.md) covers the native charts, research tools, reports and photo lab.
 
 [Library](docs/screenshots/library.png) · [Person profile](docs/screenshots/people.png) · [Wiki](docs/screenshots/wiki.png) · [Family book](docs/screenshots/book.png) · [Statistics](docs/screenshots/statistics.png) · [Globe](docs/screenshots/globe.png)
 
