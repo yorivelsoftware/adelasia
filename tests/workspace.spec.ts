@@ -417,7 +417,7 @@ test("opens a full person profile, asks before loading the birth map, and shows 
   await page.goto("/");
   await page.getByRole("button", { name: "About Adelasia" }).click();
   const about = page.getByRole("dialog", { name: "About Adelasia" });
-  await expect(about.getByText("Version 1.0.0")).toBeVisible();
+  await expect(about.getByText("Version 1.0.1")).toBeVisible();
   await about
     .getByRole("button", { name: "Close", exact: true })
     .last()

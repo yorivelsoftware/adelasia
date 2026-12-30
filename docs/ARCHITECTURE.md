@@ -31,7 +31,7 @@ Dates retain the original GEDCOM string. When the core recognizes the date, rang
 
 ## Storage and portability
 
-Adelasia 1.0.0 uses SQLite schema version 1. The schema version evolves independently of the application version. Migrations are incremental. Each tree has its own persistent undo history and adjacent backup directory. Managed media paths are relative to the tree. Copy the closed database and its media directory together.
+Adelasia 1.0.1 uses SQLite schema version 1. The schema version evolves independently of the application version. Migrations are incremental. Each tree has its own persistent undo history and adjacent backup directory. Managed media paths are relative to the tree. Copy the closed database and its media directory together.
 
 The store indexes lists and links. On macOS, adding a relative saves the person, events and family link as one transaction and one history entry. Linking an existing person checks that the family is still valid and the new link would not create an ancestry cycle. The editor keeps births and deaths as separate GEDCOM events and preserves other event details.
 

@@ -5,7 +5,7 @@
 
 **Explore your family tree, write biographies and turn your research into a book.**
 
-[Download 1.0.0](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.0) · [Getting started](#getting-started) · [Build from source](#build-from-source) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
+[Download 1.0.1](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.1) · [Changelog](CHANGELOG.md) · [Getting started](#getting-started) · [Build from source](#build-from-source) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -15,14 +15,14 @@ Adelasia is an open-source genealogy application for macOS, Windows and Linux by
 
 ## Download
 
-Choose a package from [Adelasia 1.0.0](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.0).
+Choose a package from [Adelasia 1.0.1](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.1).
 
 | Platform                           | Package                                                                                                                                                                                                                  | Installation                                                                                    |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| macOS 13 or later on Apple Silicon | [DMG](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.0/Adelasia-1.0.0-macOS-arm64.dmg) or [ZIP](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.0/Adelasia-1.0.0-macOS-arm64.zip) | Copy Adelasia to Applications.                                                                  |
-| Windows 10 or 11, x64              | [Setup EXE](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.0/Adelasia-1.0.0-Windows-x64-Setup.exe)                                                                                                   | Run the installer. WebView2 is required.                                                        |
-| Debian or Ubuntu, amd64            | [DEB](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.0/adelasia_1.0.0_amd64.deb)                                                                                                                     | Run `sudo apt install ./adelasia_1.0.0_amd64.deb` in the download directory.                    |
-| Linux, x86-64                      | [AppImage](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.0/Adelasia-1.0.0-x86_64.AppImage)                                                                                                          | Make the file executable. GTK 3, WebKitGTK 4.1, libsoup 3 and glibc 2.34 or later are required. |
+| macOS 13 or later on Apple Silicon | [DMG](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-macOS-arm64.dmg) or [ZIP](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-macOS-arm64.zip) | Copy Adelasia to Applications.                                                                  |
+| Windows 10 or 11, x64              | [Setup EXE](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-Windows-x64-Setup.exe)                                                                                                   | Run the installer. WebView2 is required.                                                        |
+| Debian or Ubuntu, amd64            | [DEB](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/adelasia_1.0.1_amd64.deb)                                                                                                                     | Run `sudo apt install ./adelasia_1.0.1_amd64.deb` in the download directory.                    |
+| Linux, x86-64                      | [AppImage](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-x86_64.AppImage)                                                                                                          | Make the file executable. GTK 3, WebKitGTK 4.1, libsoup 3 and glibc 2.34 or later are required. |
 
 The Mac build is signed locally and has not been notarized. The Windows and Linux packages were cross-compiled on macOS and are unsigned. The packaged binaries were checked for integrity. Installation and launch on Windows and Linux have not been tested.
 

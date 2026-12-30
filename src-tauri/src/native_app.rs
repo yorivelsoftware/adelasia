@@ -670,7 +670,7 @@ impl Desktop {
                     .is_some_and(|ext| ext.eq_ignore_ascii_case(output.extension))
                 {
                     return Err(tr("Il file deve avere estensione .{}.")
-                        .replace("{}", &output.extension)
+                        .replace("{}", output.extension)
                         .into());
                 }
                 crate::store::write_atomic(path, &output.bytes)?;
