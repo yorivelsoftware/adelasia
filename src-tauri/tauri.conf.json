@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Adelasia",
+  "version": "1.0.0",
+  "identifier": "org.adelasia.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "width": 1320,
+        "height": 850,
+        "minWidth": 860,
+        "minHeight": 580
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src https://www.openstreetmap.org/export/embed.html"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Yorivel Software",
+    "category": "Reference",
+    "shortDescription": "Local family tree editor and family encyclopedia",
+    "license": "AGPL-3.0-only",
+    "targets": "all",
+    "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"]
+  }
+}

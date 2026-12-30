@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "macOS": { "minimumSystemVersion": "13.0" },
+    "resources": { "../licenses/*": "licenses/" }
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "width": 1320,
+        "height": 850,
+        "minWidth": 860,
+        "minHeight": 580,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 16,
+          "y": 19
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+/node_modules/
+/target/
+/dist/
+/playwright-report/
+/test-results/
+.DS_Store
+*.oftree
+*.oftree-*
+*.oftree.media/
+*.oftree.backup/
+/src-tauri/gen/
+*.tsbuildinfo

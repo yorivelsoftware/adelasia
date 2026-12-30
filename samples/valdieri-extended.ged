@@ -1,0 +1,199 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR ADELASIA
+1 SCHMA
+2 TAG _EXAMPLE https://example.org/gedcom/example
+0 @I1@ INDI
+1 NAME Ada /Valdieri/
+2 GIVN Ada
+2 SURN Valdieri
+1 SEX F
+1 BIRT
+2 DATE ABT 1888
+2 PLAC Orvieto, Terni, Italia
+3 MAP
+4 LATI N42.7186
+4 LONG E12.1107
+2 SOUR @S1@
+3 PAGE Reg. 12, scheda 4
+1 FAMS @F1@
+1 FAMC @F4@
+1 NOTE La famiglia e le sue vicende sono immaginarie.
+1 _EXAMPLE Quaderno di famiglia
+2 _EXAMPLE Domanda aperta
+0 @I2@ INDI
+1 NAME Leone /Belli/
+2 GIVN Leone
+2 SURN Belli
+1 SEX M
+1 BIRT
+2 DATE 8 FEB 1885
+2 PLAC Perugia, Italia
+1 FAMS @F1@
+1 FAMC @F3@
+0 @I3@ INDI
+1 NAME Bianca /Belli/
+2 GIVN Bianca
+2 SURN Belli
+1 SEX F
+1 BIRT
+2 DATE BET 1911 AND 1913
+2 PLAC Orvieto, Terni, Italia
+1 RESI
+2 DATE FROM 1935 TO 1940
+2 PLAC Roma, Italia
+1 FAMC @F1@
+2 PEDI BIRTH
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Elio /Mari/
+2 GIVN Elio
+2 SURN Mari
+1 SEX M
+1 FAMS @F2@
+1 FAMC @F5@
+1 BIRT
+2 DATE 1910
+0 @I5@ INDI
+1 NAME Teresa /Mari/
+2 GIVN Teresa
+2 SURN Mari
+1 SEX F
+1 FAMC @F2@
+2 PEDI ADOPTED
+1 BIRT
+2 DATE 1935
+0 @I6@ INDI
+1 NAME Celeste /Mari/
+2 GIVN Celeste
+2 SURN Mari
+1 FAMC @F2@
+2 PEDI BIRTH
+1 BIRT
+2 DATE 1940
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I1@
+1 CHIL @I3@
+1 MARR
+2 DATE 5 MAY 1908
+2 PLAC Perugia, Italia
+0 @F2@ FAM
+1 HUSB @I4@
+1 WIFE @I3@
+1 CHIL @I5@
+1 CHIL @I6@
+1 MARR
+2 DATE 1933
+2 PLAC Roma, Italia
+0 @S1@ SOUR
+1 TITL Quaderno Valdieri
+1 AUTH Ada Valdieri
+1 REPO @R1@
+0 @R1@ REPO
+1 NAME Archivio immaginario di famiglia
+0 @I7@ INDI
+1 NAME Vittorio /Belli/
+1 SEX M
+1 BIRT
+2 DATE 1858
+1 FAMS @F3@
+1 FAMC @F6@
+0 @I8@ INDI
+1 NAME Amelia /Conti/
+1 SEX F
+1 BIRT
+2 DATE 1862
+1 FAMS @F3@
+0 @I9@ INDI
+1 NAME Marta /Belli/
+1 SEX F
+1 BIRT
+2 DATE 1889
+1 FAMC @F3@
+0 @I10@ INDI
+1 NAME Giacomo /Valdieri/
+1 SEX M
+1 BIRT
+2 DATE 1855
+1 FAMS @F4@
+1 FAMC @F7@
+0 @I11@ INDI
+1 NAME Nora /Sereni/
+1 SEX F
+1 BIRT
+2 DATE 1861
+1 FAMS @F4@
+0 @I12@ INDI
+1 NAME Lidia /Valdieri/
+1 SEX F
+1 BIRT
+2 DATE 1892
+1 FAMC @F4@
+0 @I13@ INDI
+1 NAME Anselmo /Mari/
+1 SEX M
+1 BIRT
+2 DATE 1882
+1 FAMS @F5@
+0 @I14@ INDI
+1 NAME Rosa /Bellini/
+1 SEX F
+1 BIRT
+2 DATE 1886
+1 FAMS @F5@
+0 @I15@ INDI
+1 NAME Irene /Mari/
+1 SEX F
+1 BIRT
+2 DATE 1915
+1 FAMC @F5@
+0 @I16@ INDI
+1 NAME Arturo /Belli/
+1 SEX M
+1 BIRT
+2 DATE 1829
+1 FAMS @F6@
+0 @I17@ INDI
+1 NAME Ester /Fontana/
+1 SEX F
+1 BIRT
+2 DATE 1834
+1 FAMS @F6@
+0 @I18@ INDI
+1 NAME Ernesto /Valdieri/
+1 SEX M
+1 BIRT
+2 DATE 1827
+1 FAMS @F7@
+0 @I19@ INDI
+1 NAME Viola /Riva/
+1 SEX F
+1 BIRT
+2 DATE 1830
+1 FAMS @F7@
+0 @F3@ FAM
+1 HUSB @I7@
+1 WIFE @I8@
+1 CHIL @I2@
+1 CHIL @I9@
+0 @F4@ FAM
+1 HUSB @I10@
+1 WIFE @I11@
+1 CHIL @I1@
+1 CHIL @I12@
+0 @F5@ FAM
+1 HUSB @I13@
+1 WIFE @I14@
+1 CHIL @I4@
+1 CHIL @I15@
+0 @F6@ FAM
+1 HUSB @I16@
+1 WIFE @I17@
+1 CHIL @I7@
+0 @F7@ FAM
+1 HUSB @I18@
+1 WIFE @I19@
+1 CHIL @I10@
+0 TRLR

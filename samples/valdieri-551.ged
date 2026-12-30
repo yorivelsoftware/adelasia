@@ -1,0 +1,36 @@
+0 HEAD
+1 SOUR ADELASIA
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Ada /Valdieri/
+2 GIVN Ada
+2 SURN Valdieri
+1 SEX F
+1 BIRT
+2 DATE ABT 1888
+2 PLAC Orvieto, Terni, Italia
+1 FAMS @F1@
+1 NOTE Un testo con un carattere accentato
+2 CONC : città.
+2 CONT Una seconda riga.
+1 _EXAMPLE Quaderno di famiglia
+2 _EXAMPLE Domanda aperta
+0 @I2@ INDI
+1 NAME Leone /Belli/
+1 SEX M
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Bianca /Belli/
+1 FAMC @F1@
+2 PEDI birth
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I1@
+1 CHIL @I3@
+1 MARR
+2 DATE 5 MAY 1908
+2 PLAC Perugia, Italia
+0 TRLR

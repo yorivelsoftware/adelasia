@@ -1,0 +1,391 @@
+Scheda persona	Person report	Fiche individuelle	Raport osoby	Карточка человека	Personenbericht	Ficha personal	Ficha pessoal
+Scheda famiglia	Family report	Fiche familiale	Raport rodziny	Карточка семьи	Familienbericht	Ficha familiar	Ficha familiar
+Parentela	Kinship	Parenté	Pokrewieństwo	Родство	Verwandtschaft	Parentesco	Parentesco
+Biografia	Narrative	Biographie	Biografia	Биография	Biografie	Biografía	Biografia
+Elenco luoghi	Places	Lieux	Miejsca	Список мест	Orte	Lugares	Lugares
+Elenco eventi	Events	Événements	Wydarzenia	Список событий	Ereignisse	Eventos	Eventos
+Fatti e note	Facts and notes	Faits et notes	Fakty i notatki	Факты и заметки	Fakten und Notizen	Datos y notas	Factos e notas
+Analisi persona	Person analysis	Analyse individuelle	Analiza osoby	Анализ персоны	Personenanalyse	Análisis personal	Análise pessoal
+Anniversari	Anniversaries	Anniversaires	Rocznice	Годовщины	Jahrestage	Aniversarios	Aniversários
+Elenco persone	People	Personnes	Osoby	Список людей	Personen	Personas	Pessoas
+Matrimoni	Marriages	Mariages	Małżeństwa	Браки	Ehen	Matrimonios	Casamentos
+Coerenza dei dati	Plausibility	Cohérence	Spójność	Согласованность данных	Plausibilität	Coherencia	Coerência
+Elenco fonti	Sources	Sources	Źródła	Список источников	Quellen	Fuentes	Fontes
+Attività	Tasks	Tâches	Zadania	Задачи	Aufgaben	Tareas	Tarefas
+Luoghi con coordinate	Mapped places	Lieux géolocalisés	Miejsca ze współrzędnymi	Места с координатами	Kartierte Orte	Lugares geolocalizados	Locais georreferenciados
+Discendenti	Descendants	Descendants	Potomkowie	Потомки	Nachkommen	Descendientes	Descendentes
+Stato della ricerca	Research status	État de la recherche	Stan badań	Ход исследования	Forschungsstand	Estado de la investigación	Estado da pesquisa
+Oggi nella storia di famiglia	On this day	Ce jour dans la famille	Tego dnia	Сегодня в истории семьи	Heute in der Familiengeschichte	Tal día como hoy	Há anos neste dia
+Cronologia	Timeline	Chronologie	Oś czasu	Хронология	Zeitleiste	Cronología	Cronologia
+Statistiche familiari	Family statistics	Statistiques familiales	Statystyki rodzinne	Семейная статистика	Familienstatistik	Estadísticas familiares	Estatísticas familiares
+Distribuzione dei nomi	Given names	Prénoms	Imiona	Распределение имён	Vornamen	Nombres	Nomes
+Distribuzione dei cognomi	Surnames	Noms de famille	Nazwiska	Распределение фамилий	Nachnamen	Apellidos	Apelidos
+Genitori	Parents	Parents	Rodzice	Родители	Eltern	Padres	Pais
+Partner	Partners	Partenaires	Partnerzy	Партнёр	Partner	Parejas	Parceiros
+Figli	Children	Enfants	Dzieci	Дети	Kinder	Hijos	Filhos
+Genitore	Parent	Parent	Rodzic	Родитель	Elternteil	Progenitor	Progenitor
+Figlio/a	Child	Enfant	Dziecko	Ребёнок	Kind	Hijo/a	Filho/a
+Riferimento	Reference	Référence	Punkt odniesienia	Ссылка	Bezugsperson	Referencia	Referência
+Nascita	Birth	Naissance	Urodzenie	Рождение	Geburt	Nacimiento	Nascimento
+Morte	Death	Décès	Zgon	Смерть	Tod	Defunción	Óbito
+Matrimonio	Marriage	Mariage	Ślub	Брак	Eheschließung	Matrimonio	Casamento
+Sepoltura	Burial	Inhumation	Pochówek	Захоронение	Bestattung	Entierro	Sepultamento
+Battesimo	Baptism	Baptême	Chrzest	Крещение	Taufe	Bautismo	Batismo
+Residenza	Residence	Résidence	Miejsce zamieszkania	Проживание	Wohnort	Residencia	Residência
+Immigrazione	Immigration	Immigration	Imigracja	Иммиграция	Einwanderung	Inmigración	Imigração
+Emigrazione	Emigration	Émigration	Emigracja	Эмиграция	Auswanderung	Emigración	Emigração
+Divorzio	Divorce	Divorce	Rozwód	Развод	Scheidung	Divorcio	Divórcio
+Professione	Occupation	Profession	Zawód	Профессия	Beruf	Profesión	Profissão
+Generazione	Generation	Génération	Pokolenie	Поколение	Generation	Generación	Geração
+Persone	People	Personnes	Osoby	Люди	Personen	Personas	Pessoas
+Famiglie	Families	Familles	Rodziny	Семьи	Familien	Familias	Famílias
+Eventi	Events	Événements	Wydarzenia	События	Ereignisse	Eventos	Eventos
+Fonti	Sources	Sources	Źródła	Источники	Quellen	Fuentes	Fontes
+Citazioni	Citations	Citations	Cytowania	Цитаты	Zitate	Citas	Citações
+Allegati	Attachments	Pièces jointes	Załączniki	Вложения	Anhänge	Adjuntos	Anexos
+Conclusa	Completed	Terminée	Zakończone	Завершено	Erledigt	Completada	Concluída
+Aperta	Open	Ouverte	Otwarta	Открыто	Offen	Abierta	Aberta
+Nuovo albero	New tree	Nouvel arbre	Nowe drzewo	Новое дерево	Neuer Stammbaum	Nuevo árbol	Nova árvore
+Apri albero	Open tree	Ouvrir un arbre	Otwórz drzewo	Открыть дерево	Stammbaum öffnen	Abrir árbol	Abrir árvore
+Importa GEDCOM	Import GEDCOM	Importer un GEDCOM	Importuj GEDCOM	Импорт GEDCOM	GEDCOM importieren	Importar GEDCOM	Importar GEDCOM
+Esporta GEDCOM	Export GEDCOM	Exporter en GEDCOM	Eksportuj GEDCOM	Экспорт GEDCOM	GEDCOM exportieren	Exportar GEDCOM	Exportar GEDCOM
+Informazioni	About	À propos	O programie	О программе	Über Adelasia	Acerca de	Sobre
+Lingua	Language	Langue	Język	Язык	Sprache	Idioma	Idioma
+Esci	Quit	Quitter	Zakończ	Выйти	Beenden	Salir	Sair
+I miei alberi	My family trees	Mes arbres	Moje drzewa	Мои деревья	Meine Stammbäume	Mis árboles	As minhas árvores
+Recenti	Recent	Récents	Ostatnie	Недавние	Zuletzt geöffnet	Recientes	Recentes
+Torna all’albero	Return to tree	Retour à l’arbre	Wróć do drzewa	Вернуться к дереву	Zurück zum Baum	Volver al árbol	Voltar à árvore
+Rimuovi dai recenti	Remove from recent	Retirer des récents	Usuń z ostatnich	Убрать из недавних	Aus Liste entfernen	Quitar de recientes	Remover dos recentes
+Famiglia Valdieri	Valdieri family	Famille Valdieri	Rodzina Valdieri	Семья Вальдиери	Familie Valdieri	Familia Valdieri	Família Valdieri
+Apri esempio	Open sample	Ouvrir l’exemple	Otwórz przykład	Открыть пример	Beispiel öffnen	Abrir ejemplo	Abrir exemplo
+Gli alberi e gli allegati restano sul Mac.	Trees and attachments stay on your Mac.	Arbres et pièces jointes restent sur le Mac.	Drzewa i załączniki pozostają na Macu.	Деревья и вложения остаются на Mac.	Bäume und Anhänge bleiben auf dem Mac.	Los árboles y adjuntos se guardan en el Mac.	As árvores e os anexos ficam no Mac.
+Progetto	Project	Projet	Projekt	Проект	Projekt	Proyecto	Projeto
+Nuovo	New	Nouveau	Nowy	Создать	Neu	Nuevo	Novo
+Apri	Open	Ouvrir	Otwórz	Открыть	Öffnen	Abrir	Abrir
+Salva esempio	Save sample	Enregistrer l’exemple	Zapisz przykład	Сохранить пример	Beispiel sichern	Guardar ejemplo	Guardar exemplo
+File GEDCOM	GEDCOM files	Fichiers GEDCOM	Pliki GEDCOM	Файлы GEDCOM	GEDCOM-Dateien	Archivos GEDCOM	Ficheiros GEDCOM
+Importa FamilySearch (GEDCOM X)	Import FamilySearch (GEDCOM X)	Importer FamilySearch (GEDCOM X)	Importuj FamilySearch (GEDCOM X)	Импорт FamilySearch (GEDCOM X)	FamilySearch importieren (GEDCOM X)	Importar FamilySearch (GEDCOM X)	Importar FamilySearch (GEDCOM X)
+Salva albero convertito	Save converted tree	Enregistrer l’arbre converti	Zapisz przekonwertowane drzewo	Сохранить новое дерево	Konvertierten Baum sichern	Guardar árbol convertido	Guardar árvore convertida
+Chiudi albero	Close tree	Fermer l’arbre	Zamknij drzewo	Закрыть дерево	Baum schließen	Cerrar árbol	Fechar árvore
+Esplora	Explore	Explorer	Przeglądaj	Обзор	Erkunden	Explorar	Explorar
+Registri	Records	Registres	Rejestry	Записи	Register	Registros	Registos
+Albero interattivo	Interactive tree	Arbre interactif	Drzewo interaktywne	Интерактивное дерево	Interaktiver Baum	Árbol interactivo	Árvore interativa
+Albero delle famiglie	Family tree	Arbre généalogique	Drzewo genealogiczne	Семейное дерево	Stammbaum	Árbol genealógico	Árvore genealógica
+Grafici	Charts	Graphiques	Wykresy	Диаграммы	Diagramme	Gráficos	Gráficos
+Mappe	Maps	Cartes	Mapy	Карты	Karten	Mapas	Mapas
+Globo	Globe	Globe	Globus	Глобус	Globus	Globo	Globo
+Statistiche	Statistics	Statistiques	Statystyki	Статистика	Statistik	Estadísticas	Estatísticas
+Rapporti	Reports	Rapports	Raporty	Отчёты	Berichte	Informes	Relatórios
+Filtri e gruppi	Filters and groups	Filtres et groupes	Filtry i grupy	Фильтры и группы	Filter und Gruppen	Filtros y grupos	Filtros e grupos
+Laboratorio foto	Photo lab	Labo photo	Pracownia zdjęć	Фотолаборатория	Fotolabor	Laboratorio de fotos	Laboratório de fotos
+Luoghi	Places	Lieux	Miejsca	Места	Orte	Lugares	Lugares
+Archivi	Repositories	Dépôts	Archiwa	Архивы	Archive	Archivos	Arquivos
+Media	Media	Médias	Multimedia	Медиа	Medien	Multimedia	Multimédia
+Note	Notes	Notes	Notatki	Заметки	Notizen	Notas	Notas
+Duplicati	Duplicates	Doublons	Duplikaty	Дубликаты	Duplikate	Duplicados	Duplicados
+Confronto manuale	Compare manually	Comparaison manuelle	Porównaj ręcznie	Сравнить вручную	Manuell vergleichen	Comparar manualmente	Comparar manualmente
+Nessuna corrispondenza	No matches	Aucun résultat	Brak wyników	Нет совпадений	Keine Treffer	Sin coincidencias	Sem resultados
+Scheda principale	Primary record	Fiche principale	Główny wpis	Основная запись	Haupteintrag	Ficha principal	Ficha principal
+Scheda da unire	Record to merge	Fiche à fusionner	Wpis do scalenia	Вторая запись	Zusammenzuführender Eintrag	Ficha a fusionar	Ficha a unir
+Scambia	Swap	Permuter	Zamień	Поменять местами	Tauschen	Intercambiar	Trocar
+Unisci persone	Merge people	Fusionner les personnes	Scal osoby	Объединить людей	Personen vereinen	Fusionar personas	Unir pessoas
+Conferma	Confirm	Confirmer	Potwierdź	Подтвердить	Bestätigen	Confirmar	Confirmar
+I nomi simili possono indicare omonimi. Verifica le due schede prima di unirle.	Check both records before merging. Names may be shared.	Vérifiez les deux fiches avant fusion. Attention aux homonymes.	Sprawdź oba wpisy. Różne osoby mogą mieć takie same dane.	Сверьте обе записи. У разных людей могут совпадать имена.	Beide Einträge vorab prüfen. Namen können gleich sein.	Revisa ambas fichas antes de fusionar. Puede haber homónimos.	Verifique ambas as fichas. Pode haver homónimos.
+Si conservano gli eventi di entrambe le persone. Verifica le date in conflitto. Puoi annullare la fusione.	Both sets of events are kept. Check conflicting dates. You can undo the merge.	Tous les événements seront conservés. Vérifiez les dates. Fusion réversible.	Wszystkie zdarzenia zostaną zachowane. Sprawdź daty. Scalenie można cofnąć.	Все события сохранятся. Проверьте даты. Объединение можно отменить.	Alle Ereignisse bleiben erhalten. Daten prüfen. Zusammenführung ist umkehrbar.	Se conservan todos los eventos. Comprueba las fechas. Puedes deshacer la fusión.	Todos os eventos são mantidos. Verifique as datas. Pode desfazer a união.
+Enciclopedia di famiglia	Family encyclopedia	Encyclopédie familiale	Encyklopedia rodzinna	Семейная энциклопедия	Familienlexikon	Enciclopedia familiar	Enciclopédia familiar
+Libro di famiglia	Family book	Livre de famille	Księga rodzinna	Семейная книга	Familienbuch	Libro familiar	Livro de família
+Il libro include tutte le persone, anche viventi, le biografie e le fonti.	Includes everyone, including living people, biographies and sources.	Le livre inclut toutes les personnes, même vivantes, les biographies et les sources.	Księga obejmuje także osoby żyjące, biografie i źródła.	Включены все люди, в том числе живые, биографии и источники.	Enthält alle Personen, auch lebende, Biografien und Quellen.	Incluye a todos, también a personas vivas, biografías y fuentes.	Inclui todas as pessoas, mesmo vivas, biografias e fontes.
+Genera libro	Generate book	Créer le livre	Utwórz księgę	Создать книгу	Buch erstellen	Crear libro	Criar livro
+Indice	Contents	Sommaire	Spis treści	Оглавление	Inhalt	Índice	Índice
+Esporta HTML	Export HTML	Exporter en HTML	Eksportuj HTML	Экспорт HTML	HTML exportieren	Exportar HTML	Exportar HTML
+Esporta CSV	Export CSV	Exporter en CSV	Eksportuj CSV	Экспорт CSV	CSV exportieren	Exportar CSV	Exportar CSV
+Esporta SVG	Export SVG	Exporter en SVG	Eksportuj SVG	Экспорт SVG	SVG exportieren	Exportar SVG	Exportar SVG
+Nuovo libro	New book	Nouveau livre	Nowa księga	Новая книга	Neues Buch	Nuevo libro	Novo livro
+Cerca persona	Find person	Chercher une personne	Szukaj osoby	Поиск человека	Person suchen	Buscar persona	Procurar pessoa
+Apri Wiki	Open Wiki	Ouvrir le wiki	Otwórz Wiki	Открыть Вики	Wiki öffnen	Abrir wiki	Abrir Wiki
+Modifica voce	Edit article	Modifier l’article	Edytuj artykuł	Изменить статью	Artikel bearbeiten	Editar artículo	Editar artigo
+Salva voce	Save article	Enregistrer l’article	Zapisz artykuł	Сохранить статью	Artikel sichern	Guardar artículo	Guardar artigo
+Mostra nell’albero	Show in tree	Voir dans l’arbre	Pokaż w drzewie	В дереве	Im Baum zeigen	Ver en el árbol	Ver na árvore
+Esporta Bio	Export Bio	Exporter Bio	Eksportuj Bio	Экспорт Bio	Bio exportieren	Exportar Bio	Exportar Bio
+Editor visuale	Visual editor	Éditeur visuel	Edytor wizualny	Визуальный редактор	Visueller Editor	Editor visual	Editor visual
+Assistente	Assistant	Assistant	Asystent	Помощник	Assistent	Asistente	Assistente
+Wikitesto	Wikitext	Wikicode	Wikitekst	Вики-текст	Wikitext	Wikitexto	Wikitexto
+Titolo	Title	Titre	Tytuł	Заголовок	Titel	Título	Título
+Paragrafo	Paragraph	Paragraphe	Akapit	Абзац	Absatz	Párrafo	Parágrafo
+Collegamento	Link	Lien	Odnośnik	Ссылка	Link	Enlace	Ligação
+Annulla	Cancel	Annuler	Anuluj	Отмена	Abbrechen	Cancelar	Cancelar
+Applica	Apply	Appliquer	Zastosuj	Применить	Anwenden	Aplicar	Aplicar
+Nessuna risposta	No response	Aucune réponse	Brak odpowiedzi	Нет ответа	Keine Antwort	Sin respuesta	Sem resposta
+Assistente AdelasiaWiki	AdelasiaWiki assistant	Assistant AdelasiaWiki	Asystent AdelasiaWiki	Помощник AdelasiaWiki	AdelasiaWiki-Assistent	Asistente AdelasiaWiki	Assistente AdelasiaWiki
+Locale · senza rete	Local · offline	Local · hors ligne	Lokalnie · offline	Локально · без сети	Lokal · offline	Local · sin conexión	Local · sem rede
+LLM personalizzato	Custom LLM	LLM personnalisé	Własny LLM	Свой LLM	Eigener LLM	LLM personalizado	LLM personalizado
+Bozza automatica in italiano dai dati della persona. Nessun download.	Draft in Italian using the person’s data. No download.	Brouillon en italien à partir de la fiche. Aucun téléchargement.	Szkic po włosku na podstawie wpisu. Bez pobierania.	Черновик на итальянском по данным человека. Без загрузок.	Italienischer Entwurf aus Personendaten. Kein Download.	Borrador en italiano a partir de la ficha. Sin descargas.	Rascunho em italiano a partir da ficha. Sem transferências.
+Modello	Model	Modèle	Model	Модель	Modell	Modelo	Modelo
+Verifica il prompt. Solo il testo qui sotto viene inviato al servizio scelto. La chiave resta in memoria.	Review the prompt. Only the text below is sent to the service. The key is kept in memory.	Vérifiez la consigne. Seul le texte ci-dessous sera envoyé. Clé gardée en mémoire.	Sprawdź polecenie. Usługa otrzyma tylko tekst poniżej. Klucz pozostaje w pamięci.	Проверьте запрос. Сервис получит только текст ниже. Ключ хранится в памяти.	Nur der folgende Text wird gesendet. Bitte prüfen. Schlüssel nur im Arbeitsspeicher.	Revisa el prompt. Solo se envía el texto de abajo. La clave queda en memoria.	Reveja o pedido. Apenas o texto abaixo será enviado. A chave fica na memória.
+Attendi…	Please wait…	Patientez…	Czekaj…	Подождите…	Bitte warten…	Espera…	Aguarde…
+Genera bozza	Generate draft	Créer un brouillon	Utwórz szkic	Создать черновик	Entwurf erstellen	Generar borrador	Gerar rascunho
+Invia prompt	Send prompt	Envoyer la consigne	Wyślij polecenie	Отправить запрос	Prompt senden	Enviar prompt	Enviar pedido
+Aggiungi eventi alla persona	Add events to this person	Ajoutez des événements	Dodaj wydarzenia	Добавьте события	Ereignisse hinzufügen	Añade eventos	Adicione eventos
+Controlla modello, prompt e chiave API	Check model, prompt and API key	Vérifiez modèle, consigne et clé API	Sprawdź model, polecenie i klucz API	Проверьте модель, запрос и ключ API	Modell, Prompt und API-Schlüssel prüfen	Revisa modelo, prompt y clave API	Verifique modelo, pedido e chave API
+Bozza da verificare	Draft for review	Brouillon à vérifier	Szkic do weryfikacji	Черновик для проверки	Entwurf prüfen	Borrador para revisar	Rascunho para rever
+Indietro	Back	Retour	Wstecz	Назад	Zurück	Volver	Voltar
+Inserisci nella voce	Insert into article	Insérer dans l’article	Wstaw do artykułu	Вставить в статью	In Artikel einfügen	Insertar en artículo	Inserir no artigo
+Da Adelasia, l’enciclopedia di famiglia.	From Adelasia, the family encyclopedia.	Adelasia, l’encyclopédie familiale.	Adelasia, encyklopedia rodzinna.	Из семейной энциклопедии Adelasia.	Aus Adelasia, dem Familienlexikon.	De Adelasia, la enciclopedia familiar.	Da Adelasia, a enciclopédia familiar.
+Famiglia	Family	Famille	Rodzina	Семья	Familie	Familia	Família
+Fonti e documenti	Sources and documents	Sources et documents	Źródła i dokumenty	Источники и документы	Quellen und Dokumente	Fuentes y documentos	Fontes e documentos
+L’incipit segue la scheda anagrafica. Scrivi attività e nazionalità nella forma da leggere nella voce.	The lead follows the record. Enter occupation and nationality as they should appear in Italian.	L’introduction suit la fiche. Indiquez profession et nationalité en italien.	Wstęp powstaje z danych osoby. Podaj zawód i narodowość po włosku.	Введение строится по карточке. Введите занятие и национальность на итальянском.	Der Einstieg folgt dem Eintrag. Beruf und Nationalität auf Italienisch eingeben.	La introducción sigue la ficha. Escribe profesión y nacionalidad en italiano.	A introdução segue a ficha. Escreva profissão e nacionalidade em italiano.
+Attività · es. pittrice	Occupation · e.g. pittrice	Profession · ex. pittrice	Zawód · np. pittrice	Занятие · напр. pittrice	Beruf · z. B. pittrice	Profesión · p. ej. pittrice	Profissão · ex. pittrice
+Nazionalità · es. italiana	Nationality · e.g. italiana	Nationalité · ex. italiana	Narodowość · np. italiana	Национальность · напр. italiana	Nationalität · z. B. italiana	Nacionalidad · p. ej. italiana	Nacionalidade · ex. italiana
+Nazionalità	Nationality	Nationalité	Narodowość	Национальность	Nationalität	Nacionalidad	Nacionalidade
+Fonte	Source	Source	Źródło	Источник	Quelle	Fuente	Fonte
+Nota	Note	Note	Notatka	Заметка	Notiz	Nota	Nota
+Citazione	Citation	Citation	Cytat	Цитата	Zitat	Cita	Citação
+Documento	Document	Document	Dokument	Документ	Dokument	Documento	Documento
+Annulla modifica	Undo	Annuler	Cofnij	Отменить	Rückgängig	Deshacer	Desfazer
+Ripeti	Redo	Rétablir	Ponów	Повторить	Wiederholen	Rehacer	Refazer
+Mostra o nascondi la scheda	Toggle inspector	Afficher ou masquer la fiche	Pokaż lub ukryj kartę	Показать или скрыть карточку	Details umschalten	Mostrar u ocultar ficha	Mostrar ou ocultar ficha
+Persona	Person	Personne	Osoba	Человек	Person	Persona	Pessoa
+Espandi tutti i rami	Expand all branches	Déployer toutes les branches	Rozwiń wszystkie gałęzie	Развернуть все ветви	Alle Zweige öffnen	Expandir todas las ramas	Expandir todos os ramos
+L’albero è ancora vuoto	This tree is empty	L’arbre est vide	Drzewo jest puste	Дерево пусто	Der Baum ist leer	El árbol está vacío	A árvore está vazia
+Aggiungi la prima persona	Add first person	Ajouter la première personne	Dodaj pierwszą osobę	Добавить первого человека	Erste Person hinzufügen	Añadir primera persona	Adicionar primeira pessoa
+Modifica	Edit	Modifier	Edytuj	Изменить	Bearbeiten	Editar	Editar
+Scegli foto profilo	Choose photo	Choisir une photo	Wybierz zdjęcie	Выбрать фото	Foto wählen	Elegir foto	Escolher foto
+Centra il ramo	Focus branch	Centrer la branche	Wyśrodkuj gałąź	В центр ветви	Zweig zentrieren	Centrar rama	Centrar ramo
+Salva esempio per modificare	Save sample to edit	Enregistrer avant de modifier	Zapisz przykład przed edycją	Сохранить для правки	Zum Bearbeiten sichern	Guardar ejemplo para editar	Guardar exemplo para editar
+Comprimi antenati	Collapse ancestors	Replier les ancêtres	Zwiń przodków	Свернуть предков	Vorfahren einklappen	Contraer antepasados	Recolher antepassados
+Espandi antenati	Expand ancestors	Déployer les ancêtres	Rozwiń przodków	Развернуть предков	Vorfahren öffnen	Expandir antepasados	Expandir antepassados
+Comprimi discendenti	Collapse descendants	Replier les descendants	Zwiń potomków	Свернуть потомков	Nachkommen einklappen	Contraer descendientes	Recolher descendentes
+Espandi discendenti	Expand descendants	Déployer les descendants	Rozwiń potomków	Развернуть потомков	Nachkommen öffnen	Expandir descendientes	Expandir descendentes
+3 livelli	3 levels	3 niveaux	Poziomy · 3	Уровни · 3	3 Ebenen	3 niveles	3 níveis
+6 livelli	6 levels	6 niveaux	Poziomy · 6	Уровни · 6	6 Ebenen	6 niveles	6 níveis
+8 livelli	8 levels	8 niveaux	Poziomy · 8	Уровни · 8	8 Ebenen	8 niveles	8 níveis
+Tutti i rami	All branches	Toutes les branches	Wszystkie gałęzie	Все ветви	Alle Zweige	Todas las ramas	Todos os ramos
+Inquadra	Fit	Ajuster	Dopasuj	Вписать	Einpassen	Ajustar	Ajustar
+Vista parziale	Partial view	Vue partielle	Widok częściowy	Частичный вид	Teilansicht	Vista parcial	Vista parcial
+Luoghi di nascita	Birthplaces	Lieux de naissance	Miejsca urodzenia	Места рождения	Geburtsorte	Lugares de nacimiento	Locais de nascimento
+Frontale	Front	De face	Z przodu	Спереди	Vorne	Frontal	Frontal
+Rilievo	Raised	Relief	Wypukły	Рельеф	Relief	Relieve	Relevo
+Obliqua	Oblique	Oblique	Ukośny	Под углом	Schräg	Oblicua	Oblíqua
+Aggiungi padre	Add father	Ajouter le père	Dodaj ojca	Добавить отца	Vater hinzufügen	Añadir padre	Adicionar pai
+Aggiungi madre	Add mother	Ajouter la mère	Dodaj matkę	Добавить мать	Mutter hinzufügen	Añadir madre	Adicionar mãe
+Aggiungi zio	Add uncle	Ajouter un oncle	Dodaj wuja	Добавить дядю	Onkel hinzufügen	Añadir tío	Adicionar tio
+Aggiungi zia	Add aunt	Ajouter une tante	Dodaj ciotkę	Добавить тётю	Tante hinzufügen	Añadir tía	Adicionar tia
+Aggiungi figlio o figlia	Add child	Ajouter un enfant	Dodaj dziecko	Добавить ребёнка	Kind hinzufügen	Añadir hijo o hija	Adicionar filho ou filha
+Nome	Given name	Prénom	Imię	Имя	Vorname	Nombre	Nome
+Cognome	Surname	Nom	Nazwisko	Фамилия	Nachname	Apellido	Apelido
+Data di nascita	Date of birth	Date de naissance	Data urodzenia	Дата рождения	Geburtsdatum	Fecha de nacimiento	Data de nascimento
+Data di morte	Date of death	Date de décès	Data śmierci	Дата смерти	Sterbedatum	Fecha de defunción	Data de morte
+Luogo di nascita	Birthplace	Lieu de naissance	Miejsce urodzenia	Место рождения	Geburtsort	Lugar de nacimiento	Local de nascimento
+Luogo di morte	Place of death	Lieu de décès	Miejsce śmierci	Место смерти	Sterbeort	Lugar de defunción	Local de morte
+Cerca città o località…	Search city or place…	Chercher une ville ou un lieu…	Szukaj miejscowości…	Поиск города или места…	Ort suchen…	Buscar ciudad o lugar…	Procurar cidade ou local…
+Prefisso	Prefix	Préfixe	Przedrostek	Префикс	Präfix	Prefijo	Prefixo
+Suffisso	Suffix	Suffixe	Przyrostek	Суффикс	Suffix	Sufijo	Sufixo
+Tipo di nome	Name type	Type de nom	Typ imienia	Тип имени	Namensart	Tipo de nombre	Tipo de nome
+Aggiungi nome	Add name	Ajouter un nom	Dodaj imię	Добавить имя	Name hinzufügen	Añadir nombre	Adicionar nome
+Rimuovi ultimo nome	Remove last entry	Retirer le dernier nom	Usuń ostatnie imię	Убрать последнее имя	Letzten Namen entfernen	Quitar último nombre	Remover último nome
+Sesso	Sex	Sexe	Płeć	Пол	Geschlecht	Sexo	Sexo
+Vivente	Living	En vie	Żyje	Живёт	Lebend	Con vida	Vivo
+Maschio	Male	Homme	Mężczyzna	Мужской	Männlich	Hombre	Masculino
+Femmina	Female	Femme	Kobieta	Женский	Weiblich	Mujer	Feminino
+Altro	Other	Autre	Inne	Другое	Andere	Otro	Outro
+Non specificato	Unspecified	Non précisé	Nie podano	Не указан	Keine Angabe	Sin especificar	Não indicado
+Membri del nucleo	Family members	Membres de la famille	Członkowie rodziny	Члены семьи	Familienmitglieder	Familiares	Familiares
+Rimuovi	Remove	Retirer	Usuń	Убрать	Entfernen	Quitar	Remover
+Collega persona	Link person	Associer une personne	Połącz osobę	Связать человека	Person zuordnen	Vincular persona	Associar pessoa
+Completata	Complete	Terminée	Ukończone	Готово	Erledigt	Completada	Concluída
+Biologico	Biological	Biologique	Biologiczne	Родной	Leiblich	Biológico	Biológico
+Adottivo	Adoptive	Adoptif	Adopcyjne	Приёмный	Adoptiert	Adoptivo	Adotivo
+Affidamento	Foster	Accueil	Zastępcze	Опека	Pflege	Acogida	Acolhimento
+Acquisito	Step	Par alliance	Przybrane	Сводный	Stiefkind	Político	Por afinidade
+Genitore del ramo	Parent on this branch	Parent de la branche	Rodzic w gałęzi	Родитель в ветви	Elternteil im Zweig	Progenitor de la rama	Progenitor do ramo
+Nucleo familiare	Family unit	Foyer	Rodzina	Семья	Familie	Núcleo familiar	Núcleo familiar
+Crea persona	Create person	Créer une personne	Utwórz osobę	Создать запись	Person anlegen	Crear persona	Criar pessoa
+Collega esistente	Link existing	Associer une fiche	Połącz istniejącą	Связать запись	Bestehende verknüpfen	Vincular existente	Associar existente
+Cerca per nome	Search by name	Chercher par nom	Szukaj po nazwie	Поиск по имени	Nach Namen suchen	Buscar por nombre	Procurar por nome
+Nessuna persona trovata.	No people found.	Aucune personne trouvée.	Nie znaleziono osób.	Никого не найдено.	Niemand gefunden.	No se encontraron personas.	Nenhuma pessoa encontrada.
+gg/mm/aaaa o anno	dd/mm/yyyy or year	jj/mm/aaaa ou année	dd/mm/rrrr lub rok	дд/мм/гггг или год	TT/MM/JJJJ oder Jahr	dd/mm/aaaa o año	dd/mm/aaaa ou ano
+Aggiungi prima il padre o la madre della persona selezionata.	Add the father or mother first.	Ajoutez d’abord le père ou la mère.	Najpierw dodaj ojca lub matkę.	Сначала добавьте отца или мать.	Zuerst Vater oder Mutter hinzufügen.	Añade primero al padre o la madre.	Adicione primeiro o pai ou a mãe.
+Il nucleo ha già questo genitore o non ha posti liberi. Puoi modificare i collegamenti dalla scheda Famiglie.	Parent already present or family full. Check links in Families.	Parent déjà présent ou famille complète. Vérifiez les liens dans Familles.	Rodzic już istnieje lub brak miejsca. Sprawdź powiązania w Rodzinach.	Родитель уже есть или нет места. Проверьте связи в разделе «Семьи».	Elternteil vorhanden oder Familie voll. Verbindungen unter Familien prüfen.	El progenitor ya existe o no hay espacio. Revisa Familias.	O progenitor já existe ou não há espaço. Verifique Famílias.
+Nuova persona	New person	Nouvelle personne	Nowa osoba	Новый человек	Neue Person	Nueva persona	Nova pessoa
+Modifica scheda	Edit record	Modifier la fiche	Edytuj wpis	Изменить запись	Eintrag bearbeiten	Editar ficha	Editar ficha
+Allega file	Attach file	Joindre un fichier	Dołącz plik	Прикрепить файл	Datei anhängen	Adjuntar archivo	Anexar ficheiro
+Aggiungi	Add	Ajouter	Dodaj	Добавить	Hinzufügen	Añadir	Adicionar
+Cerca nel registro	Search records	Chercher dans le registre	Szukaj w rejestrze	Поиск записей	Register durchsuchen	Buscar en registro	Procurar no registo
+Centra	Focus	Centrer	Wyśrodkuj	В центр	Zentrieren	Centrar	Centrar
+Aggiungi parente	Add relative	Ajouter un proche	Dodaj krewnego	Добавить родню	Verwandte hinzufügen	Añadir familiar	Adicionar familiar
+Nascita e morte	Birth and death	Naissance et décès	Urodzenie i śmierć	Рождение и смерть	Geburt und Tod	Nacimiento y muerte	Nascimento e morte
+Scheda	Record	Fiche	Karta	Запись	Eintrag	Ficha	Ficha
+Seleziona una persona o un nucleo.	Select a person or family.	Sélectionnez une personne ou famille.	Wybierz osobę lub rodzinę.	Выберите человека или семью.	Person oder Familie auswählen.	Selecciona persona o familia.	Selecione uma pessoa ou família.
+Evento	Event	Événement	Zdarzenie	Событие	Ereignis	Evento	Evento
+Allega	Attach	Joindre	Dołącz	Прикрепить	Anhängen	Adjuntar	Anexar
+Salva una copia	Save a copy	Enregistrer une copie	Zapisz kopię	Сохранить копию	Kopie sichern	Guardar copia	Guardar cópia
+Collega un nucleo	Link family	Associer une famille	Połącz rodzinę	Связать семью	Familie zuordnen	Vincular familia	Associar família
+Elimina scheda	Delete record	Supprimer la fiche	Usuń wpis	Удалить запись	Eintrag löschen	Eliminar ficha	Apagar ficha
+Parente di	Relative of	Proche de	Krewny osoby	Родственник	Verwandt mit	Familiar de	Familiar de
+Salva e aggiungi	Save and add	Enregistrer et ajouter	Zapisz i dodaj	Сохранить и добавить	Sichern und hinzufügen	Guardar y añadir	Guardar e adicionar
+Salva	Save	Enregistrer	Zapisz	Сохранить	Sichern	Guardar	Guardar
+Informazioni su Adelasia	About Adelasia	À propos d’Adelasia	O Adelasia	Об Adelasia	Über Adelasia	Acerca de Adelasia	Sobre Adelasia
+Chiudi	Close	Fermer	Zamknij	Закрыть	Schließen	Cerrar	Fechar
+Elimina la scheda selezionata?	Delete this record?	Supprimer cette fiche ?	Usunąć ten wpis?	Удалить запись?	Eintrag löschen?	¿Eliminar esta ficha?	Eliminar a ficha?
+Puoi ripristinarla con Annulla.	You can restore it with Undo.	Restaurez-la avec Annuler.	Możesz cofnąć usunięcie.	Удаление можно отменить.	Löschen ist umkehrbar.	Puedes usar Deshacer.	Pode usar Desfazer.
+Elimina	Delete	Supprimer	Usuń	Удалить	Löschen	Eliminar	Apagar
+Data	Date	Date	Data	Дата	Datum	Fecha	Data
+Tutti	All	Tous	Wszystkie	Все	Alle	Todos	Todos
+Con collegamenti	Linked	Avec liens	Powiązane	Со связями	Verknüpft	Con enlaces	Com ligações
+Senza collegamenti	Unlinked	Sans liens	Bez powiązań	Без связей	Unverknüpft	Sin enlaces	Sem ligações
+Viventi	Living	En vie	Żyjący	Живые	Lebend	Con vida	Vivos
+Altre persone	Others	Autres	Inne osoby	Другие	Andere	Otros	Outras pessoas
+Classificazione	Classification	Classement	Klasyfikacja	Классификация	Klassifikation	Clasificación	Classificação
+Nomi storici e multilingue	Historical and multilingual names	Noms historiques et multilingues	Nazwy historyczne i wielojęzyczne	Исторические названия и переводы	Historische und mehrsprachige Namen	Nombres históricos y multilingües	Nomes históricos e multilingues
+Aggiungi nome del luogo	Add place name	Ajouter un nom de lieu	Dodaj nazwę miejsca	Добавить название места	Ortsnamen hinzufügen	Añadir topónimo	Adicionar nome de lugar
+Cerca luogo	Find place	Chercher un lieu	Szukaj miejsca	Поиск места	Ort suchen	Buscar lugar	Procurar local
+Città, cimitero, indirizzo o punto di interesse	City, cemetery, address or landmark	Ville, cimetière, adresse ou site	Miasto, cmentarz, adres lub obiekt	Город, кладбище, адрес или объект	Stadt, Friedhof, Adresse oder Ziel	Ciudad, cementerio, dirección o lugar	Cidade, cemitério, morada ou local
+Cerca nel catalogo	Search catalog	Chercher dans le catalogue	Szukaj w katalogu	Поиск в каталоге	Katalog durchsuchen	Buscar en catálogo	Procurar no catálogo
+Cerca in Apple Maps	Search Apple Maps	Chercher dans Plans	Szukaj w Apple Maps	Искать в Apple Maps	In Apple Karten suchen	Buscar en Apple Maps	Procurar no Apple Maps
+Scegli	Choose	Choisir	Wybierz	Выбрать	Wählen	Elegir	Escolher
+Scollega	Unlink	Dissocier	Odłącz	Отвязать	Trennen	Desvincular	Desassociar
+Annulla ricerca	Cancel search	Annuler la recherche	Anuluj wyszukiwanie	Отмена поиска	Suche abbrechen	Cancelar búsqueda	Cancelar pesquisa
+Luogo superiore	Parent place	Lieu parent	Miejsce nadrzędne	Вышестоящее место	Übergeordneter Ort	Lugar superior	Local superior
+Autore	Author	Auteur	Autor	Автор	Autor	Autor	Autor
+Archivio	Repository	Dépôt	Archiwum	Архив	Archiv	Archivo	Arquivo
+Pagina o riferimento	Page or reference	Page ou référence	Strona lub odnośnik	Страница или ссылка	Seite oder Verweis	Página o referencia	Página ou referência
+Scheda collegata	Linked record	Fiche liée	Powiązany wpis	Связанная запись	Verknüpfter Eintrag	Ficha vinculada	Ficha associada
+Nome file	Filename	Nom du fichier	Nazwa pliku	Имя файла	Dateiname	Nombre de archivo	Nome do ficheiro
+Nome alternativo	Alternative name	Autre nom	Inna nazwa	Другое название	Alternativname	Nombre alternativo	Nome alternativo
+Periodo	Period	Période	Okres	Период	Zeitraum	Período	Período
+Cerca scheda da collegare	Find record to link	Chercher une fiche à lier	Szukaj wpisu do połączenia	Найти запись для связи	Eintrag zum Verknüpfen suchen	Buscar ficha para vincular	Procurar ficha para associar
+Globo intero	Full globe	Globe entier	Cały globus	Весь глобус	Ganzer Globus	Globo completo	Globo inteiro
+Globo degli eventi	Event globe	Globe des événements	Globus wydarzeń	Глобус событий	Ereignisglobus	Globo de eventos	Globo de eventos
+Mappe degli eventi e statistiche	Events and statistics map	Carte et statistiques	Mapa i statystyki	Карта и статистика	Karte und Statistik	Mapa y estadísticas	Mapa e estatísticas
+Trascina per ruotare · Scorri o pizzica per lo zoom	Drag to rotate · Scroll or pinch to zoom	Glissez pour tourner · Défilez ou pincez pour zoomer	Przeciągnij, aby obracać · Zbliżaj palcami lub kółkiem	Вращайте мышью · Масштаб колёсиком или жестом	Ziehen zum Drehen · Scrollen oder Pinch zum Zoomen	Arrastra para girar · Desplaza o pellizca para ampliar	Arraste para rodar · Deslize ou use dois dedos para ampliar
+Migrazioni	Migrations	Migrations	Migracje	Миграции	Migrationen	Migraciones	Migrações
+Carica Apple Maps	Load Apple Maps	Charger Plans	Wczytaj Apple Maps	Включить Apple Maps	Apple Karten laden	Cargar Apple Maps	Carregar Apple Maps
+Apple riceve le richieste cartografiche.	Map requests go to Apple.	Les requêtes sont envoyées à Apple.	Zapytania trafiają do Apple.	Запросы карт получает Apple.	Kartenanfragen gehen an Apple.	Apple recibe las consultas de mapas.	A Apple recebe os pedidos de mapas.
+Tappe in ordine di data · collegamenti indicativi tra eventi documentati	Chronological stops · paths between documented events are illustrative	Étapes chronologiques · trajets indicatifs entre événements documentés	Etapy chronologiczne · trasy między zdarzeniami są orientacyjne	Этапы по датам · пути между событиями условны	Stationen nach Datum · Verbindungen zwischen Ereignissen sind schematisch	Etapas por fecha · trayectos orientativos entre eventos documentados	Etapas por data · trajetos indicativos entre eventos documentados
+Cerca un luogo nella scheda della persona o modifica i filtri.	Add a place in the person’s record or adjust filters.	Ajoutez un lieu à la fiche ou modifiez les filtres.	Dodaj miejsce do wpisu lub zmień filtry.	Добавьте место в карточку или измените фильтры.	Ort beim Eintrag ergänzen oder Filter ändern.	Añade un lugar a la ficha o cambia los filtros.	Adicione um local à ficha ou altere os filtros.
+Modifica luogo	Edit place	Modifier le lieu	Edytuj miejsce	Изменить место	Ort bearbeiten	Editar lugar	Editar local
+Inquadra tutti	Fit all	Tout cadrer	Pokaż wszystko	Показать все	Alle anzeigen	Ver todo	Ver tudo
+Attiva Apple Maps per consultare i luoghi nella finestra.	Enable Apple Maps to view places here.	Activez Plans pour voir les lieux ici.	Włącz Apple Maps, aby zobaczyć miejsca.	Включите Apple Maps для просмотра мест.	Apple Karten aktivieren, um Orte zu sehen.	Activa Apple Maps para ver los lugares.	Ative o Apple Maps para ver os locais.
+Apri allegato	Open attachment	Ouvrir la pièce jointe	Otwórz załącznik	Открыть вложение	Anhang öffnen	Abrir adjunto	Abrir anexo
+Nessun dato per questa vista.	No data for this view.	Aucune donnée.	Brak danych.	Нет данных.	Keine Daten.	Sin datos.	Sem dados.
+Tutti gli eventi	All events	Tous les événements	Wszystkie zdarzenia	Все события	Alle Ereignisse	Todos los eventos	Todos os eventos
+Nascite	Births	Naissances	Urodzenia	Рождения	Geburten	Nacimientos	Nascimentos
+Decessi	Deaths	Décès	Zgony	Смерти	Todesfälle	Defunciones	Óbitos
+Sepolture	Burials	Sépultures	Pochówki	Захоронения	Bestattungen	Entierros	Sepulturas
+Residenze	Residences	Résidences	Miejsca pobytu	Места жительства	Wohnorte	Residencias	Residências
+Emigrazioni	Emigration	Émigration	Emigracje	Эмиграция	Auswanderung	Emigración	Emigração
+Immigrazioni	Immigration	Immigration	Imigracje	Иммиграция	Einwanderung	Inmigración	Imigração
+Numero di eventi	Event count	Nb d’événements	Liczba zdarzeń	Число событий	Ereigniszahl	N.º de eventos	N.º de eventos
+Età media all’evento	Mean age	Âge moyen	Średni wiek	Средний возраст	Mittleres Alter	Edad media	Idade média
+Segnaposto	Pins	Repères	Pinezki	Метки	Markierungen	Marcadores	Marcadores
+Densità	Density	Densité	Gęstość	Плотность	Dichte	Densidad	Densidade
+Satellite	Satellite	Satellite	Satelita	Спутник	Satellit	Satélite	Satélite
+Grafici genealogici	Genealogy charts	Graphiques généalogiques	Wykresy genealogiczne	Родословные диаграммы	Stammbäume	Gráficos genealógicos	Gráficos genealógicos
+Modifica grafico	Edit chart	Modifier le graphique	Edytuj wykres	Изменить схему	Diagramm ändern	Editar gráfico	Editar gráfico
+Date	Dates	Dates	Daty	Даты	Daten	Fechas	Datas
+Esporta e stampa	Export and print	Export et impression	Eksport i druk	Экспорт и печать	Export und Druck	Exportar e imprimir	Exportar e imprimir
+Salva PDF	Save PDF	Enregistrer PDF	Zapisz PDF	Сохранить PDF	PDF sichern	Guardar PDF	Guardar PDF
+Salva SVG	Save SVG	Enregistrer SVG	Zapisz SVG	Сохранить SVG	SVG sichern	Guardar SVG	Guardar SVG
+Stampa PDF	Print PDF	Imprimer PDF	Drukuj PDF	Печать PDF	PDF drucken	Imprimir PDF	Imprimir PDF
+Carattere	Font	Police	Czcionka	Шрифт	Schrift	Fuente	Fonte
+Pagine	Pages	Pages	Strony	Страницы	Seiten	Páginas	Páginas
+Testo del nodo selezionato	Selected node text	Texte du nœud	Tekst węzła	Текст узла	Knotentext	Texto del nodo	Texto do nó
+Nascondi nodo	Hide node	Masquer le nœud	Ukryj węzeł	Скрыть узел	Knoten ausblenden	Ocultar nodo	Ocultar nó
+Mostra tutti	Show all	Tout afficher	Pokaż wszystkie	Показать всё	Alle zeigen	Mostrar todos	Mostrar todos
+Nessuna parentela da visualizzare per le persone selezionate.	No relationship found for this selection.	Aucun lien de parenté trouvé.	Nie znaleziono pokrewieństwa.	Родство не найдено.	Keine Verwandtschaft gefunden.	No se encontró parentesco.	Não foi encontrado parentesco.
+Grafico genealogico interattivo	Interactive family chart	Graphique interactif	Wykres interaktywny	Интерактивная схема	Interaktives Diagramm	Gráfico interactivo	Gráfico interativo
+Cronologia degli eventi	Event timeline	Chronologie des événements	Oś czasu wydarzeń	Хронология событий	Zeitleiste	Cronología de eventos	Cronologia de eventos
+Dal (anno)	From year	De	Od roku	С года	Ab Jahr	Desde	De
+Al (anno)	To year	À	Do roku	По год	Bis Jahr	Hasta	Até
+Nessun evento datato per questo intervallo.	No dated events in this range.	Aucun événement daté sur cette période.	Brak datowanych wydarzeń w tym okresie.	Нет событий с датой за этот период.	Keine datierten Ereignisse im Zeitraum.	No hay eventos con fecha en este intervalo.	Sem eventos com data neste período.
+Distribuzione degli eventi per anno	Events by year	Événements par an	Wydarzenia według lat	События по годам	Ereignisse nach Jahr	Eventos por año	Eventos por ano
+Titolo personalizzato	Custom title	Titre personnalisé	Własny tytuł	Свой заголовок	Eigener Titel	Título personalizado	Título personalizado
+Stemma	Coat of arms	Blason	Herb	Герб	Wappen	Escudo	Brasão
+Foto	Photo	Photo	Zdjęcie	Фото	Foto	Foto	Foto
+Grafico	Chart	Graphique	Wykres	График	Diagramm	Gráfico	Gráfico
+Tutte le regole	All rules	Toutes	Wszystkie	Все правила	Alle Regeln	Todas	Todas
+Almeno una	Any rule	Au moins une	Dowolna	Любое	Mindestens eine	Alguna	Alguma
+Nuova regola	New rule	Nouvelle règle	Nowa reguła	Новое правило	Neue Regel	Nueva regla	Nova regra
+Salvati	Saved	Enregistrés	Zapisane	Сохранённые	Gespeichert	Guardados	Guardados
+Torna al filtro	Back to filter	Retour au filtre	Wróć do filtra	К фильтру	Zum Filter	Volver al filtro	Voltar ao filtro
+Nome del filtro o gruppo	Filter or group name	Nom du filtre ou groupe	Nazwa filtra lub grupy	Имя фильтра или группы	Filter- oder Gruppenname	Nombre del filtro o grupo	Nome do filtro ou grupo
+Salva filtro	Save filter	Enregistrer le filtre	Zapisz filtr	Сохранить фильтр	Filter sichern	Guardar filtro	Guardar filtro
+Crea gruppo	Create group	Créer un groupe	Utwórz grupę	Создать группу	Gruppe erstellen	Crear grupo	Criar grupo
+Ascendenti	Ancestors	Ancêtres	Przodkowie	Предки	Vorfahren	Antepasados	Ascendentes
+Clessidra	Hourglass	Sablier	Klepsydra	Песочные часы	Sanduhr	Reloj de arena	Ampulheta
+Doppia ascendenza	Dual ancestry	Double ascendance	Dwie linie	Две линии	Doppelte Ahnen	Doble ascendencia	Dupla ascendência
+Ventaglio	Fan	Éventail	Wachlarz	Веер	Fächer	Abanico	Leque
+Genogramma	Genogram	Génogramme	Genogram	Генограмма	Genogramm	Genograma	Genograma
+2 generazioni	2 generations	2 générations	Pokolenia · 2	Поколения · 2	2 Generationen	2 generaciones	2 gerações
+4 generazioni	4 generations	4 générations	Pokolenia · 4	Поколения · 4	4 Generationen	4 generaciones	4 gerações
+6 generazioni	6 generations	6 générations	Pokolenia · 6	Поколения · 6	6 Generationen	6 generaciones	6 gerações
+8 generazioni	8 generations	8 générations	Pokolenia · 8	Поколения · 8	8 Generationen	8 generaciones	8 gerações
+Blu ardesia	Slate blue	Bleu ardoise	Łupkowy	Синий	Schieferblau	Azul gris	Azul ardósia
+Malva	Mauve	Mauve	Malwa	Лиловый	Malve	Malva	Malva
+Verde	Green	Vert	Zielony	Зелёный	Grün	Verde	Verde
+Rame	Copper	Cuivre	Miedź	Медный	Kupfer	Cobre	Cobre
+Per anno	By year	Par année	Według roku	По годам	Nach Jahr	Por año	Por ano
+Statistiche vitali	Vital statistics	Statistiques vitales	Dane demograficzne	Демография	Bevölkerungsdaten	Estadísticas vitales	Estatísticas vitais
+Distribuzione nomi	Given names	Prénoms	Imiona	Имена	Vornamen	Nombres	Nomes
+Distribuzione cognomi	Surnames	Noms	Nazwiska	Фамилии	Nachnamen	Apellidos	Apelidos
+Stato ricerca	Research status	État des recherches	Stan badań	Ход поиска	Forschungsstand	Investigación	Pesquisa
+Anno di nascita	Year of birth	Année de naissance	Rok urodzenia	Год рождения	Geburtsjahr	Año de nacimiento	Ano de nascimento
+Anno di morte	Year of death	Année de décès	Rok śmierci	Год смерти	Sterbejahr	Año de defunción	Ano de morte
+Anno	Year	Année	Rok	Год	Jahr	Año	Ano
+Ogni anno	Yearly	Chaque an	Co rok	Год	Jährlich	Anual	Anual
+5 anni	5 years	5 ans	Lata · 5	Лет · 5	5 Jahre	5 años	5 anos
+10 anni	10 years	10 ans	Lata · 10	Лет · 10	10 Jahre	10 años	10 anos
+25 anni	25 years	25 ans	Lata · 25	Лет · 25	25 Jahre	25 años	25 anos
+50 anni	50 years	50 ans	Lata · 50	Лет · 50	50 Jahre	50 años	50 anos
+Maschi	Male	Hommes	Mężczyźni	Мужчины	Männer	Hombres	Homens
+Femmine	Female	Femmes	Kobiety	Женщины	Frauen	Mujeres	Mulheres
+Altri / non indicato	Other / unknown	Autre / inconnu	Inne / brak danych	Прочие / нет данных	Andere / unbekannt	Otros / sin indicar	Outros / sem dados
+Totale	Total	Total	Łącznie	Всего	Gesamt	Total	Total
+Senza data	Undated	Sans date	Bez daty	Без даты	Ohne Datum	Sin fecha	Sem data
+Con data	Dated	Avec date	Z datą	С датой	Mit Datum	Con fecha	Com data
+Apri immagine	Open image	Ouvrir une image	Otwórz obraz	Открыть изображение	Bild öffnen	Abrir imagen	Abrir imagem
+Colora con DDColor	Colorize with DDColor	Coloriser avec DDColor	Koloruj z DDColor	Раскрасить в DDColor	Mit DDColor färben	Colorear con DDColor	Colorir com DDColor
+Modello Core ML	Core ML model	Modèle Core ML	Model Core ML	Модель Core ML	Core ML-Modell	Modelo Core ML	Modelo Core ML
+Apri modello Core ML	Open Core ML model	Ouvrir le modèle Core ML	Otwórz model Core ML	Открыть модель Core ML	Modell Core ML öffnen	Abrir modelo Core ML	Abrir modelo Core ML
+Apri modello .mlmodel	Open .mlmodel model	Ouvrir le modèle .mlmodel	Otwórz model .mlmodel	Открыть модель .mlmodel	Modell .mlmodel öffnen	Abrir modelo .mlmodel	Abrir modelo .mlmodel
+Apri cartella .mlpackage / .mlmodelc	Open .mlpackage / .mlmodelc folder	Ouvrir le dossier .mlpackage / .mlmodelc	Otwórz folder .mlpackage / .mlmodelc	Открыть папку .mlpackage / .mlmodelc	Ordner .mlpackage / .mlmodelc öffnen	Abrir carpeta .mlpackage / .mlmodelc	Abrir pasta .mlpackage / .mlmodelc
+Apri cartella del modello Core ML	Open Core ML folder	Ouvrir le dossier Core ML	Otwórz folder Core ML	Открыть папку Core ML	Core ML-Ordner öffnen	Abrir carpeta Core ML	Abrir pasta Core ML
+Salva copia PNG	Save PNG copy	Enregistrer en PNG	Zapisz kopię PNG	Сохранить копию PNG	PNG-Kopie sichern	Guardar copia PNG	Guardar cópia PNG
+Migliora contrasto	Improve contrast	Améliorer le contraste	Popraw kontrast	Усилить контраст	Kontrast verbessern	Mejorar contraste	Melhorar contraste
+Leggibilità documento	Document clarity	Lisibilité	Czytelność	Читаемость	Lesbarkeit	Legibilidad	Legibilidade
+Riduci rumore	Reduce noise	Réduire le bruit	Usuń szum	Убрать шум	Entrauschen	Reducir ruido	Reduzir ruído
+Attenua graffi sottili	Reduce fine scratches	Atténuer les rayures	Usuń drobne rysy	Убрать царапины	Kratzer mindern	Reducir arañazos	Reduzir riscos
+Viraggio a colori	Color tint	Virage couleur	Barwienie	Тонирование	Farbton	Tinte de color	Tonalidade
+Salva documento	Save document	Enregistrer le document	Zapisz dokument	Сохранить документ	Dokument sichern	Guardar documento	Guardar documento
+Salva allegato	Save attachment	Enregistrer la pièce jointe	Zapisz załącznik	Сохранить вложение	Anhang sichern	Guardar adjunto	Guardar anexo
+Genealogia per macOS · Interfaccia nativa CPUI	Genealogy for macOS · Native CPUI	Généalogie pour macOS · CPUI natif	Genealogia na macOS · Natywny CPUI	Генеалогия для macOS · CPUI	Genealogie für macOS · Native CPUI	Genealogía para macOS · CPUI nativa	Genealogia para macOS · CPUI nativa
+Aggiungi una persona per iniziare la Wiki	Add a person to start the Wiki	Ajoutez une personne pour commencer	Dodaj osobę, aby rozpocząć Wiki	Добавьте человека для начала Вики	Person für das Wiki hinzufügen	Añade una persona para iniciar la wiki	Adicione uma pessoa para iniciar a Wiki
+Globo genealogico. Trascina o usa le frecce per ruotarlo.	Family globe. Drag or use arrows to rotate.	Globe. Glissez ou utilisez les flèches.	Globus. Przeciągnij lub użyj strzałek.	Глобус. Вращайте мышью или стрелками.	Globus mit Maus oder Pfeilen drehen.	Globo. Arrastra o usa las flechas.	Globo. Arraste ou use as setas.
+Albero delle famiglie. Usa le frecce per spostarti.	Family tree. Move with arrow keys.	Arbre. Utilisez les flèches pour naviguer.	Drzewo. Użyj strzałek.	Дерево. Перемещайтесь стрелками.	Stammbaum. Mit Pfeiltasten bewegen.	Árbol. Usa las flechas para moverte.	Árvore. Use as setas para navegar.
+Categoria	Category	Catégorie	Kategoria	Категория	Kategorie	Categoría	Categoria
+Livelli amministrativi personalizzabili	Administrative levels	Niveaux administratifs	Poziomy administracyjne	Административные уровни	Verwaltungsebenen	Niveles administrativos	Níveis administrativos
+Nome completo	Full name	Nom complet	Imię i nazwisko	Полное имя	Voller Name	Nombre completo	Nome completo
+Sesso registrato	Recorded sex	Sexe enregistré	Płeć w rejestrze	Записанный пол	Geschlecht	Sexo registrado	Sexo registado
+Luoghi di migrazione	Migration places	Lieux de migration	Miejsca migracji	Места миграции	Migrationsorte	Lugares de migración	Locais de migração
+Luogo di un evento	Event place	Lieu d’événement	Miejsce zdarzenia	Место события	Ereignisort	Lugar del evento	Local do evento
+Titolo o persone	Title or people	Titre ou personnes	Tytuł lub osoby	Название или люди	Titel oder Personen	Título o personas	Título ou pessoas
+Titolo o note	Title or notes	Titre ou notes	Tytuł lub notatki	Название или заметки	Titel oder Notizen	Título o notas	Título ou notas
+Testo	Text	Texte	Tekst	Текст	Text	Texto	Texto
+Valore	Value	Valeur	Wartość	Значение	Wert	Valor	Valor
+Ha allegati (sì/no)	Attachments (yes/no)	Pièces jointes (oui/non)	Załączniki (tak/nie)	Вложения (да/нет)	Anhänge (ja/nein)	Adjuntos (sí/no)	Anexos (sim/não)
+Vivente (sì/no)	Living (yes/no)	En vie (oui/non)	Żyje (tak/nie)	Живёт (да/нет)	Lebend (ja/nein)	Con vida (sí/no)	Vivo (sim/não)
+Completata (sì/no)	Done (yes/no)	Terminée (oui/non)	Gotowe (tak/nie)	Готово (да/нет)	Erledigt (ja/nein)	Hecha (sí/no)	Feita (sim/não)
+Ha coordinate (sì/no)	Coordinates (yes/no)	Coordonnées (oui/non)	Współrzędne (tak/nie)	Координаты (да/нет)	Koordinaten (ja/nein)	Coordenadas (sí/no)	Coordenadas (sim/não)
+Matrimonio registrato (sì/no)	Marriage (yes/no)	Mariage (oui/non)	Małżeństwo (tak/nie)	Брак (да/нет)	Ehe (ja/nein)	Matrimonio (sí/no)	Casamento (sim/não)
+Scegli un genitore	Choose parent	Choisir un parent	Wybierz rodzica	Выберите родителя	Elternteil wählen	Elegir progenitor	Escolher progenitor
+Nuovo nucleo	New family	Nouvelle famille	Nowa rodzina	Новая семья	Neue Familie	Nueva familia	Nova família
+Riduci zoom	Zoom out	Zoom arrière	Oddal	Уменьшить	Verkleinern	Alejar	Reduzir
+Aumenta zoom	Zoom in	Zoom avant	Przybliż	Увеличить	Vergrößern	Acercar	Ampliar
+GEDCOM esportato	GEDCOM exported	GEDCOM exporté	Wyeksportowano GEDCOM	GEDCOM экспортирован	GEDCOM exportiert	GEDCOM exportado	GEDCOM exportado
+Documento salvato	Document saved	Document enregistré	Zapisano dokument	Документ сохранён	Dokument gesichert	Documento guardado	Documento guardado
+Scegli nucleo	Choose family	Choisir une famille	Wybierz rodzinę	Выберите семью	Familie wählen	Elegir familia	Escolher família
+Usa «Modifica voce» per scrivere la storia di questa persona.	Choose Edit article to write this person’s story.	Choisissez Modifier l’article pour écrire son histoire.	Wybierz Edytuj artykuł, aby opisać historię osoby.	Выберите «Изменить статью», чтобы написать историю.	Zum Schreiben „Artikel bearbeiten“ wählen.	Usa Editar artículo para escribir su historia.	Use Editar artigo para escrever a sua história.
+Salva l’esempio per aggiungere la tua biografia.	Save the sample to add a biography.	Enregistrez l’exemple pour écrire une biographie.	Zapisz przykład, aby dodać biografię.	Сохраните пример, чтобы добавить биографию.	Beispiel zum Schreiben sichern.	Guarda el ejemplo para añadir una biografía.	Guarde o exemplo para adicionar uma biografia.
+Apri da percorso…	Open by path…	Ouvrir par chemin…	Otwórz ze ścieżki…	Открыть по пути…	Über Pfad öffnen…	Abrir por ruta…	Abrir por caminho…
+Apri un albero o converti un GEDCOM nella stessa cartella.	Open a tree or convert a GEDCOM in the same folder.	Ouvrez un arbre ou convertissez un GEDCOM dans le même dossier.	Otwórz drzewo lub przekonwertuj GEDCOM w tym samym folderze.	Откройте дерево или преобразуйте GEDCOM в той же папке.	Baum öffnen oder GEDCOM im selben Ordner konvertieren.	Abre un árbol o convierte un GEDCOM en la misma carpeta.	Abra uma árvore ou converta um GEDCOM na mesma pasta.
+Nuova cartella accanto all’albero	New folder next to the tree	Nouveau dossier à côté de l’arbre	Nowy folder obok drzewa	Новая папка рядом с деревом	Neuer Ordner neben dem Baum	Nueva carpeta junto al árbol	Nova pasta junto à árvore

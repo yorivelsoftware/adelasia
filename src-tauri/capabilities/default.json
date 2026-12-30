@@ -1,0 +1,16 @@
+{
+  "identifier": "main-window",
+  "description": "Adelasia local workspace",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-title",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [{ "url": "https://www.openstreetmap.org/**" }]
+    }
+  ]
+}
