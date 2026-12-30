@@ -1,2 +1,2 @@
-# adelasia
+# Adelasia
 FOSS genealogy app
