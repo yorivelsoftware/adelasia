@@ -33,7 +33,7 @@ type Layout = ReturnType<typeof layoutFamily>;
 interface Camera extends Point {
   scale: number;
 }
-const MIN_ZOOM = 0.035;
+const MIN_ZOOM = 0.0001;
 const START: Camera = { x: 0, y: 0, scale: 1 };
 
 interface ChartProps {
@@ -65,7 +65,7 @@ export function FamilyChart({
   const [graph, setGraph] = useState<FamilyGraph | null>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
-  const [levels, setLevels] = useState(2);
+  const [levels, setLevels] = useState<number | "all">(2);
   const [picker, setPicker] = useState(false);
   const [camera, setCamera] = useState(START);
   const view = useRef<HTMLDivElement>(null);
@@ -281,13 +281,17 @@ export function FamilyChart({
                   aria-label={t("chartLevels")}
                   value={levels}
                   disabled={!root}
-                  onChange={(event) => setLevels(Number(event.target.value))}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setLevels(value === "all" ? "all" : Number(value));
+                  }}
                 >
                   {[1, 2, 3].map((level) => (
                     <option value={level} key={level}>
                       {level}
                     </option>
                   ))}
+                  <option value="all">{t("entireTree")}</option>
                 </select>
               </label>
             </>

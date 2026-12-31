@@ -5,7 +5,7 @@
 
 **Explore your family tree, write biographies and turn your research into a book.**
 
-[Download 1.0.1](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.1) · [Changelog](CHANGELOG.md) · [Getting started](#getting-started) · [Build from source](#build-from-source) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
+[Download 1.0.2](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.2) · [Changelog](CHANGELOG.md) · [Getting started](#getting-started) · [Build from source](#build-from-source) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -15,16 +15,16 @@ Adelasia is an open-source genealogy application for macOS, Windows and Linux by
 
 ## Download
 
-Choose a package from [Adelasia 1.0.1](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.1).
+Choose a package from [Adelasia 1.0.2](https://github.com/yorivelsoftware/adelasia/releases/tag/v1.0.2).
 
 | Platform                           | Package                                                                                                                                                                                                                  | Installation                                                                                    |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| macOS 13 or later on Apple Silicon | [DMG](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-macOS-arm64.dmg) or [ZIP](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-macOS-arm64.zip) | Copy Adelasia to Applications.                                                                  |
-| Windows 10 or 11, x64              | [Setup EXE](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-Windows-x64-Setup.exe)                                                                                                   | Run the installer. WebView2 is required.                                                        |
-| Debian or Ubuntu, amd64            | [DEB](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/adelasia_1.0.1_amd64.deb)                                                                                                                     | Run `sudo apt install ./adelasia_1.0.1_amd64.deb` in the download directory.                    |
-| Linux, x86-64                      | [AppImage](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.1/Adelasia-1.0.1-x86_64.AppImage)                                                                                                          | Make the file executable. GTK 3, WebKitGTK 4.1, libsoup 3 and glibc 2.34 or later are required. |
+| macOS 13 or later on Apple Silicon | [DMG](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.2/Adelasia-1.0.2-macOS-arm64.dmg) or [ZIP](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.2/Adelasia-1.0.2-macOS-arm64.zip) | Copy Adelasia to Applications.                                                                  |
+| Windows 10 or 11, x64              | [Setup EXE](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.2/Adelasia-1.0.2-Windows-x64-Setup.exe)                                                                                                   | Run the installer. WebView2 is required.                                                        |
+| Ubuntu 24.04 or compatible, amd64            | [DEB](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.2/adelasia_1.0.2_amd64.deb)                                                                                                                     | Run `sudo apt install ./adelasia_1.0.2_amd64.deb` in the download directory.                    |
+| Linux, x86-64                      | [AppImage](https://github.com/yorivelsoftware/adelasia/releases/download/v1.0.2/Adelasia-1.0.2-x86_64.AppImage)                                                                                                          | Make the file executable. GTK 3, WebKitGTK 4.1, libsoup 3 and glibc 2.39 or later are required. |
 
-The Mac build is signed locally and has not been notarized. The Windows and Linux packages were cross-compiled on macOS and are unsigned. The packaged binaries were checked for integrity. Installation and launch on Windows and Linux have not been tested.
+The Mac build is signed locally and has not been notarized. The Windows and Linux packages are built on GitHub Actions runners. The Windows installer is unsigned. The packaged binaries were checked for integrity. Installation and launch on Windows and Linux have not been tested.
 
 ## Getting started
 
@@ -41,7 +41,7 @@ The Mac build is signed locally and has not been notarized. The Windows and Linu
 | Feature             | macOS                                                                     | Windows and Linux                                                             |
 | ------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Interface           | Native CPUI and AppKit                                                    | Tauri 2 and React                                                             |
-| Interactive tree    | Zoom, pan, selection, collapsible branches and perspective views          | Zoom, pan, selection and navigation across one to three generations at a time |
+| Interactive tree    | Zoom, pan, selection, collapsible branches, perspective views and an entire-tree view          | Zoom, pan, focused generations and an entire-tree view |
 | AdelasiaWiki        | Visual editor, wikitext, local drafts, Gemini and custom LLMs             | Wikitext, formatting toolbar, preview and local drafts                        |
 | Family book         | Searchable index, page navigation and HTML export                         | Same features                                                                 |
 | GEDCOM              | Import and export 5.5.1 and 7.0, local GEDCOM X import                    | Import and export 5.5.1 and 7.0                                               |

@@ -36,25 +36,31 @@ export function layoutFamily(graph: FamilyGraph) {
 
   // First assign each person to the nearest generation from the focus.
   // Visiting a family only once bounds cycles and repeated ancestors.
-  const generations = new Map([[graph.focusId, 0]]);
-  const frontier = [graph.focusId];
+  const generations = new Map<string, number>();
   const visited = new Set<string>();
-  for (const id of frontier) {
-    for (const family of familiesByPerson.get(id) ?? []) {
-      if (visited.has(family.id)) continue;
-      visited.add(family.id);
-      const role = family.data.members.find(
-        (member) => member.personId === id,
-      )?.role;
-      const familyGeneration = generations.get(id)! - Number(role === "child");
-      for (const member of family.data.members) {
-        if (!people.has(member.personId) || generations.has(member.personId))
-          continue;
-        generations.set(
-          member.personId,
-          familyGeneration + Number(member.role === "child"),
-        );
-        frontier.push(member.personId);
+  const roots = [graph.focusId, ...people.keys()];
+  for (const seed of roots) {
+    if (!people.has(seed) || generations.has(seed)) continue;
+    generations.set(seed, 0);
+    const frontier = [seed];
+    for (const id of frontier) {
+      for (const family of familiesByPerson.get(id) ?? []) {
+        if (visited.has(family.id)) continue;
+        visited.add(family.id);
+        const role = family.data.members.find(
+          (member) => member.personId === id,
+        )?.role;
+        const familyGeneration =
+          generations.get(id)! - Number(role === "child");
+        for (const member of family.data.members) {
+          if (!people.has(member.personId) || generations.has(member.personId))
+            continue;
+          generations.set(
+            member.personId,
+            familyGeneration + Number(member.role === "child"),
+          );
+          frontier.push(member.personId);
+        }
       }
     }
   }

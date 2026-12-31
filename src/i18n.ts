@@ -216,6 +216,7 @@ const it = {
   activePerson: "Persona al centro",
   chartHelp:
     "Seleziona una persona per centrare l’albero. Trascina lo sfondo o usa le frecce per spostarti.",
+  entireTree: "Intero albero",
   chartLimit:
     "Alcuni rami sono fuori vista. Seleziona un parente per esplorarli.",
   inspectFamily: "Apri famiglia {{name}}",
@@ -449,6 +450,7 @@ const en: typeof it = {
   activePerson: "Focused person",
   chartHelp:
     "Select a person to center the tree. Drag the background or use the arrow keys to pan.",
+  entireTree: "Entire tree",
   chartLimit:
     "Some branches are out of view. Select a relative to explore them.",
   inspectFamily: "Open family {{name}}",

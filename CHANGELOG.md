@@ -1,5 +1,11 @@
 # Adelasia changelog
 
+## 1.0.2 (2026-12-31)
+
+- Select **Entire tree** on macOS, Windows or Linux to display all people and family links, including disconnected branches and people without family links.
+- Use **Fit tree** to see the full chart, then zoom in to read names and dates. The existing generation controls still allow a focused view.
+- Verified full-tree loading with the synthetic Rinaldi GEDCOM containing 992 people across 16 generations.
+
 ## 1.0.1 (2026-12-30)
 
 This patch improves AdelasiaWiki and language switching. Existing `.oftree` files use the same schema as 1.0.0.

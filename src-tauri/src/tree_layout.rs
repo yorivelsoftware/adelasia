@@ -76,18 +76,26 @@ pub fn arrange(graph: &FamilyGraph) -> TreeLayout {
 
     let mut ranks = vec![None; graph.people.len()];
     let mut visited = vec![false; families.len()];
-    let mut queue = VecDeque::from([root]);
-    ranks[root] = Some(0);
-    while let Some(person) = queue.pop_front() {
-        for &(family, role) in &links[person] {
-            if std::mem::replace(&mut visited[family], true) {
-                continue;
-            }
-            let parent_rank = ranks[person].unwrap_or_default() - i32::from(role == Role::Child);
-            for &(relative, role, _) in &families[family] {
-                if ranks[relative].is_none() {
-                    ranks[relative] = Some(parent_rank + i32::from(role == Role::Child));
-                    queue.push_back(relative);
+    // Lay out disconnected families and unlinked people as well as the focus branch.
+    let roots = std::iter::once(root).chain(0..graph.people.len());
+    for seed in roots {
+        if ranks[seed].is_some() {
+            continue;
+        }
+        let mut queue = VecDeque::from([seed]);
+        ranks[seed] = Some(0);
+        while let Some(person) = queue.pop_front() {
+            for &(family, role) in &links[person] {
+                if std::mem::replace(&mut visited[family], true) {
+                    continue;
+                }
+                let parent_rank =
+                    ranks[person].unwrap_or_default() - i32::from(role == Role::Child);
+                for &(relative, role, _) in &families[family] {
+                    if ranks[relative].is_none() {
+                        ranks[relative] = Some(parent_rank + i32::from(role == Role::Child));
+                        queue.push_back(relative);
+                    }
                 }
             }
         }

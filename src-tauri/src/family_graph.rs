@@ -122,6 +122,61 @@ pub fn load_native(db: &Connection, focus: &str, levels: usize) -> Result<Option
     load_scope(db, focus, levels, 256, 220)
 }
 
+pub fn load_all(db: &Connection, focus: &str) -> Result<Option<FamilyGraph>> {
+    let tx = db.unchecked_transaction()?;
+    let people = records(
+        &tx,
+        "SELECT payload FROM records WHERE kind='person' ORDER BY sort_name,id",
+        [],
+    )?;
+    let Some(root) = people
+        .iter()
+        .find(|person| person.id == focus)
+        .or_else(|| people.first())
+    else {
+        return Ok(None);
+    };
+    let focus_id = root.id.clone();
+    let families = records(
+        &tx,
+        "SELECT payload FROM records WHERE kind='family' ORDER BY sort_name,id",
+        [],
+    )?;
+    let vital_events = records(
+        &tx,
+        "SELECT payload FROM records WHERE kind='event' AND event_type IN ('BIRT','DEAT')
+         ORDER BY date_key IS NULL, date_key,id",
+        [],
+    )?;
+    let mut by_owner: BTreeMap<&str, Vec<&Entity>> = BTreeMap::new();
+    for event in &vital_events {
+        by_owner
+            .entry(&event.data.owner_id)
+            .or_default()
+            .push(event);
+    }
+    let details = people
+        .iter()
+        .map(|person| {
+            let events = by_owner
+                .get(person.id.as_str())
+                .into_iter()
+                .flatten()
+                .copied();
+            (person.id.clone(), dates(events))
+        })
+        .collect();
+    tx.commit()?;
+    Ok(Some(FamilyGraph {
+        focus_id,
+        people,
+        families,
+        details,
+        truncated: false,
+        sample_events: Vec::new(),
+    }))
+}
+
 fn load_scope(
     db: &Connection,
     focus: &str,

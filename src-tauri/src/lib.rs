@@ -105,6 +105,8 @@ enum Request {
     FamilyGraph {
         focus: String,
         levels: u8,
+        #[serde(default)]
+        entire: bool,
     },
     BirthPlaces {
         sample: bool,
@@ -226,8 +228,16 @@ fn dispatch(session: &mut Session, request: Request) -> Result<Value> {
                 Request::List { kind, query } => json!(store.list(kind, query)?),
                 Request::Get { id } => json!(store.get(&id)?),
                 Request::Related { id } => json!(store.related(&id)?),
-                Request::FamilyGraph { focus, levels } => {
-                    json!(store.family_graph(&focus, levels)?)
+                Request::FamilyGraph {
+                    focus,
+                    levels,
+                    entire,
+                } => {
+                    if entire {
+                        json!(store.entire_tree(&focus, 192)?)
+                    } else {
+                        json!(store.family_graph(&focus, levels)?)
+                    }
                 }
                 Request::Save { entity } => json!(store.save(*entity)?),
                 Request::Delete { id } => {
@@ -345,6 +355,28 @@ mod portable_tests {
     use std::fs;
 
     #[test]
+    fn entire_tree_request_includes_all_rinaldi_records() -> store::Result<()> {
+        let directory = tempfile::tempdir()?;
+        let path = directory.path().join("Rinaldi.oftree");
+        let mut tree = Store::create(&path)?;
+        tree.import_bytes(include_bytes!(
+            "../../benchmarks/famiglia-rinaldi/Rinaldi-1552.ged"
+        ))?;
+        let unlinked = tree.save(Entity::new("", Kind::Person, "Unlinked Person"))?;
+        let mut session = Session {
+            tree: Some(tree),
+            ..Session::default()
+        };
+        let request = json!({"op":"familyGraph","focus":unlinked.id,"levels":2,"entire":true});
+        let entire = dispatch(&mut session, serde_json::from_value(request)?)?;
+        assert_eq!(entire["people"].as_array().unwrap().len(), 993);
+        assert_eq!(entire["families"].as_array().unwrap().len(), 244);
+        assert_eq!(entire["truncated"], false);
+        assert_eq!(entire["focusId"], unlinked.id);
+        Ok(())
+    }
+
+    #[test]
     fn transfers_tree_with_portrait_and_wiki() -> Result<()> {
         // CI exchanges the same synthetic tree between runners. Locally move
         // it to a new directory so an absolute reference cannot pass the test.
@@ -412,6 +444,7 @@ mod portable_tests {
             Request::FamilyGraph {
                 focus: id.clone(),
                 levels: 3,
+                entire: false,
             },
         )?;
         assert_eq!(graph["details"][&id]["portrait"], article["portrait"]);

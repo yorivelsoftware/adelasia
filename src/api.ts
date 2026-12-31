@@ -61,8 +61,12 @@ export const api = {
     command<List>("list", { kind, query }),
   get: (id: string) => command<Entity | null>("get", { id }),
   related: (id: string) => command<Entity[]>("related", { id }),
-  familyGraph: (focus: string, levels: number) =>
-    command<FamilyGraph | null>("familyGraph", { focus, levels }),
+  familyGraph: (focus: string, levels: number | "all") =>
+    command<FamilyGraph | null>("familyGraph", {
+      focus,
+      levels: levels === "all" ? 2 : levels,
+      entire: levels === "all",
+    }),
   birthPlaces: (sample: boolean) =>
     command<BirthPlace[]>("birthPlaces", { sample }),
   personPortrait: (id: string) =>

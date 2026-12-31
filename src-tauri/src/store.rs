@@ -474,6 +474,10 @@ impl Store {
         self.graph_portraits(family_graph::load_native(&self.db, focus, levels)?, 512)
     }
 
+    pub fn entire_tree(&self, focus: &str, portrait_size: u32) -> Result<Option<FamilyGraph>> {
+        self.graph_portraits(family_graph::load_all(&self.db, focus)?, portrait_size)
+    }
+
     pub fn get(&self, id: &str) -> Result<Option<Entity>> {
         get(&self.db, id)
     }

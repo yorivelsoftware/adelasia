@@ -19,6 +19,7 @@ use genealogy_core::{
 };
 use std::path::Path;
 
+const ENTIRE_TREE: usize = usize::MAX - 1;
 const PAGE: u32 = 80;
 const LIGHT_ACCENT: u32 = 0x3c6399;
 const SECTIONS: &[(Kind, &str)] = &[
@@ -287,7 +288,11 @@ impl Desktop {
 
     fn rebuild_tree(&mut self) -> Result<()> {
         let graph = if let Some(store) = &self.store {
-            store.native_graph(&self.focus, self.generations)?
+            if self.generations == ENTIRE_TREE {
+                store.entire_tree(&self.focus, 512)?
+            } else {
+                store.native_graph(&self.focus, self.generations)?
+            }
         } else {
             family_graph::native_sample(&self.focus)?
         };
@@ -1047,16 +1052,18 @@ impl Desktop {
                     {
                         return Some(PersonAction::Center);
                     }
-                    for (up, hide, show) in [
-                        (true, "Comprimi antenati", "Espandi antenati"),
-                        (false, "Comprimi discendenti", "Espandi discendenti"),
-                    ] {
-                        let folded = self.folds.contains(&(person.id.clone(), up));
-                        if ui
-                            .menu_item(crate::locale::tr(if folded { show } else { hide }))
-                            .clicked()
-                        {
-                            return Some(PersonAction::Fold(up));
+                    if self.generations != ENTIRE_TREE {
+                        for (up, hide, show) in [
+                            (true, "Comprimi antenati", "Espandi antenati"),
+                            (false, "Comprimi discendenti", "Espandi discendenti"),
+                        ] {
+                            let folded = self.folds.contains(&(person.id.clone(), up));
+                            if ui
+                                .menu_item(crate::locale::tr(if folded { show } else { hide }))
+                                .clicked()
+                            {
+                                return Some(PersonAction::Fold(up));
+                            }
                         }
                     }
                     ui.menu_separator();
@@ -1094,6 +1101,7 @@ impl Desktop {
             (6, tr("6 livelli")),
             (8, tr("8 livelli")),
             (usize::MAX, tr("Tutti i rami")),
+            (ENTIRE_TREE, tr("Intero albero")),
         ];
         let mut levels_changed = false;
         let mut show_map = false;
@@ -1175,7 +1183,13 @@ impl Desktop {
                 }
             });
         if levels_changed {
+            if self.generations == ENTIRE_TREE {
+                self.folds.clear();
+            }
             let result = self.rebuild_tree();
+            if let Some(scene) = self.tree.as_mut() {
+                scene.reset();
+            }
             self.result(result);
         }
         if show_map {
@@ -2039,6 +2053,108 @@ fn record_icon(kind: Kind) -> IconName {
 mod tests {
     use super::*;
     use cpui::{Context, Offscreen};
+
+    #[test]
+    #[ignore = "run manually to time GEDCOM conversion and native loading"]
+    fn benchmark_rinaldi_gedcom() -> Result<()> {
+        use std::{fs, time::Instant};
+
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../benchmarks/famiglia-rinaldi/Rinaldi-1552.ged");
+        let temp = tempfile::tempdir()?;
+        for run in 1..=5 {
+            let path = temp.path().join(format!("Rinaldi-{run}.oftree"));
+            let mut app = Desktop::new()?;
+            app.library = Default::default();
+            app.generations = ENTIRE_TREE;
+            let fonts = native_fonts();
+            let mut surface = Offscreen::with_fonts(1320., 850., 1., &fonts)?;
+            let mut context = Context::new(Theme::light());
+
+            let start = Instant::now();
+            let (store, report) = Store::convert(&fixture, &path)?;
+            let converted = start.elapsed();
+            assert_eq!((report.people, report.families), (992, 244));
+            assert!(report.warnings.is_empty(), "{:?}", report.warnings);
+            app.replace(Some(store))?;
+            let layout = start.elapsed();
+            context.frame(&mut surface, &mut app);
+            let first_frame = start.elapsed();
+
+            let graph = &app.tree.as_ref().unwrap().graph;
+            let (visible, truncated) = (graph.people.len(), graph.truncated);
+            assert_eq!(visible, report.people);
+            assert_eq!(graph.families.len(), report.families);
+            assert!(!truncated);
+            assert_eq!(
+                crate::tree_layout::arrange(graph).people.len(),
+                report.people
+            );
+            app.replace(None)?;
+            assert!(app.store.is_none());
+
+            let mut reopen_surface = Offscreen::with_fonts(1320., 850., 1., &fonts)?;
+            let mut reopen_context = Context::new(Theme::light());
+            let reopen_start = Instant::now();
+            app.handle_file(FileAction::Open, &path)?;
+            let reopened = reopen_start.elapsed();
+            reopen_context.frame(&mut reopen_surface, &mut app);
+            let reopen_frame = reopen_start.elapsed();
+            assert_eq!(app.summary.as_ref().unwrap().counts["person"], 992);
+            assert_eq!(app.tree.as_ref().unwrap().graph.people.len(), 992);
+
+            println!(
+                "run={run} records={} visible={visible} truncated={truncated} convert_ms={:.2} \
+                 layout_ms={:.2} first_frame_ms={:.2} reopen_ms={:.2} reopen_frame_ms={:.2}",
+                report.records,
+                converted.as_secs_f64() * 1000.,
+                layout.as_secs_f64() * 1000.,
+                first_frame.as_secs_f64() * 1000.,
+                reopened.as_secs_f64() * 1000.,
+                reopen_frame.as_secs_f64() * 1000.,
+            );
+            app.replace(None)?;
+            if run == 1 {
+                if let Some(output) = std::env::var_os("ADELASIA_BENCHMARK_TREE") {
+                    let mut destination = fs::OpenOptions::new()
+                        .write(true)
+                        .create_new(true)
+                        .open(output)?;
+                    std::io::copy(&mut fs::File::open(&path)?, &mut destination)?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn entire_tree_includes_people_outside_the_focus_branch() -> Result<()> {
+        let temp = tempfile::tempdir()?;
+        let mut store = Store::create(&temp.path().join("Disconnected.oftree"))?;
+        let report = store.import_bytes(NATIVE_SAMPLE)?;
+        let unlinked = store.save(Entity::new("", Kind::Person, "Unlinked Person"))?;
+
+        let mut app = Desktop::new()?;
+        app.library = Default::default();
+        app.replace(Some(store))?;
+        let focused = app.tree.as_ref().unwrap();
+        assert!(!focused
+            .graph
+            .people
+            .iter()
+            .any(|person| person.id == unlinked.id));
+
+        app.generations = ENTIRE_TREE;
+        app.rebuild_tree()?;
+        let entire = &app.tree.as_ref().unwrap().graph;
+        assert_eq!(entire.people.len(), report.people + 1);
+        assert!(entire.people.iter().any(|person| person.id == unlinked.id));
+        assert_eq!(
+            crate::tree_layout::arrange(entire).people.len(),
+            entire.people.len()
+        );
+        Ok(())
+    }
 
     #[test]
     fn paths_preserve_previous_conversions_and_exports() -> Result<()> {

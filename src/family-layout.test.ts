@@ -41,7 +41,7 @@ describe("family chart layout", () => {
     expect(rank.get("focus")).toBe(0);
     expect(rank.get("partner")).toBe(0);
     expect(rank.get("child")).toBe(1);
-    expect(rank.has("unrelated")).toBe(false);
+    expect(rank.get("unrelated")).toBe(0);
     expect(
       layout.families.at(-1)?.lines.filter((line) => line.dashed),
     ).toHaveLength(1);

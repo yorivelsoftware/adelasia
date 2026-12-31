@@ -128,7 +128,7 @@ dependencies = [
 
 [[package]]
 name = "adelasia"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "base64 0.22.1",
  "cc",
@@ -1722,7 +1722,7 @@ dependencies = [
 
 [[package]]
 name = "genealogy-core"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "serde",
  "serde_json",
